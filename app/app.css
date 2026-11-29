@@ -358,3 +358,8 @@ body.no-scroll { overflow: hidden; }
 #qrNames span { padding: 0.3rem 0.7rem; border-radius: 100px; background: rgba(52, 212, 122, 0.12); color: #bff3d4; font-size: 0.85rem; }
 #qrNames span.new { animation: pop 0.5s var(--ease); background: rgba(52, 212, 122, 0.3); }
 .roll-actions .btn svg { width: 16px; height: 16px; }
+
+/* ---------- vitrine do site (app dentro do celular desenhado) ---------- */
+html.embed { scrollbar-width: none; }
+html.embed::-webkit-scrollbar { display: none; }
+html.embed .shell { padding-top: 34px; }

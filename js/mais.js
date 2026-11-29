@@ -272,12 +272,12 @@
 
     // ==================== QR do ingresso ====================
     function drawQr() {
-        const box = $('#qrDemo');
-        if (!box || !window.qrcode) return;
+        if (!window.qrcode) return;
         const qr = window.qrcode(0, 'M');
         qr.addData(new URL('app/?cadastro', location.href.split(/[?#]/)[0]).href);
         qr.make();
-        box.innerHTML = qr.createSvgTag({ cellSize: 8, margin: 0, scalable: true });
+        const svg = qr.createSvgTag({ cellSize: 8, margin: 0, scalable: true });
+        ['#qrDemo', '#scanQr'].forEach((sel) => { const box = $(sel); if (box) box.innerHTML = svg; });
     }
     if (window.qrcode) drawQr(); else window.addEventListener('load', drawQr);
 

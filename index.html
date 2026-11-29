@@ -18,7 +18,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Kanit:wght@500;600;700;800;900&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="css/mais.css?v=3">
+    <link rel="stylesheet" href="css/mais.css?v=4">
 </head>
 
 <body>
@@ -146,37 +146,58 @@
 
         <!-- ==================== PRESENÇA QR ==================== -->
         <section class="section app" id="app">
-            <div class="wrap app-grid">
-                <div class="app-copy reveal">
-                    <p class="kicker">App do aluno</p>
-                    <h2>Seu ingresso <em>pro treino</em></h2>
-                    <p class="lead">Chegou na academia? Abra o app, escaneie o QR da aula e pronto: presença marcada,
-                        sequência de semanas atualizada. Sem lista de papel, sem fila.</p>
-                    <ol class="steps">
-                        <li><b>Crie sua conta</b>Nome, celular e senha. Leva 30 segundos.</li>
-                        <li><b>Escaneie o QR</b>Na tela do professor ou no cartaz da recepção.</li>
-                        <li><b>Veja sua evolução</b>Treinos no mês, semanas seguidas e histórico.</li>
-                    </ol>
-                    <div class="actions">
-                        <a href="app/?cadastro" class="btn btn-red">Criar conta grátis</a>
-                        <a href="app/" class="btn btn-ghost">Já tenho conta</a>
+            <div class="wrap">
+                <div class="app-head">
+                    <div class="app-copy reveal">
+                        <p class="kicker">App do aluno</p>
+                        <h2>A academia <em>no seu bolso</em></h2>
+                        <p class="lead">Chegou no treino? Abra o app, escaneie o QR da aula e pronto: presença marcada na hora.
+                            Sem lista de papel, sem fila. Funciona em Android e iPhone, sem baixar nada da loja.</p>
+                        <div class="actions">
+                            <a href="app/?cadastro" class="btn btn-red">Criar conta grátis</a>
+                            <a href="app/" class="btn btn-ghost">Já tenho conta</a>
+                        </div>
+                    </div>
+                    <div class="app-qr reveal">
+                        <div id="qrDemo" role="img" aria-label="QR code para criar sua conta no app"></div>
+                        <p><b>Aponte a câmera</b>e crie sua conta agora</p>
                     </div>
                 </div>
 
-                <div class="pass reveal" aria-label="Exemplo de ingresso com QR code">
-                    <div class="pass-top">
-                        <img src="img/logo.png" alt="" width="44" height="44">
-                        <div><small>Mais Team · Muay Thai</small><b>Ingresso do treino</b></div>
-                    </div>
-                    <div class="pass-row">
-                        <div><small>Aluno</small><b>Você</b></div>
-                        <div><small>Turma</small><b>Muay Thai</b></div>
-                        <div><small>Horário</small><b>19:00</b></div>
-                    </div>
-                    <div class="pass-cut" aria-hidden="true"></div>
-                    <div class="pass-qr"><div id="qrDemo" role="img" aria-label="QR code para criar sua conta"></div></div>
-                    <p class="pass-foot">Aponte a câmera para criar sua conta</p>
+                <div class="phones">
+                    <figure class="phone-card reveal">
+                        <div class="phone">
+                            <div class="phone-screen">
+                                <div class="scan-mock" aria-hidden="true">
+                                    <img src="img/gym.webp" alt="" class="scan-bg">
+                                    <div class="scan-top"><b>Escanear QR da aula</b><i>✕</i></div>
+                                    <div class="scan-frame"><i></i><i></i><i></i><i></i><div class="scan-qr" id="scanQr"></div><span class="scan-line"></span></div>
+                                    <p class="scan-hint">Aponte para o QR na tela do professor ou na recepção</p>
+                                </div>
+                            </div>
+                        </div>
+                        <figcaption><span>01</span><b>Escaneie o QR</b>Na tela do professor ou no cartaz da recepção.</figcaption>
+                    </figure>
+                    <figure class="phone-card reveal">
+                        <div class="phone"><div class="phone-screen">
+                            <iframe src="app/?demo&amp;as=aluno&amp;qrok#aulas" title="App Mais Team: presença confirmada" loading="lazy"></iframe>
+                        </div></div>
+                        <figcaption><span>02</span><b>Presença na hora</b>Confirmada na lista do professor, sem papel.</figcaption>
+                    </figure>
+                    <figure class="phone-card reveal">
+                        <div class="phone"><div class="phone-screen">
+                            <iframe src="app/?demo&amp;as=aluno#evolucao" title="App Mais Team: tela de evolução" loading="lazy"></iframe>
+                        </div></div>
+                        <figcaption><span>03</span><b>Sua evolução</b>Treinos no mês, semanas seguidas e histórico por turma.</figcaption>
+                    </figure>
+                    <figure class="phone-card reveal">
+                        <div class="phone"><div class="phone-screen">
+                            <iframe src="app/?demo&amp;as=aluno#aulas" title="App Mais Team: próximas aulas" loading="lazy"></iframe>
+                        </div></div>
+                        <figcaption><span>04</span><b>Próximas aulas</b>Toque em "Vou!" e veja quem vai treinar junto.</figcaption>
+                    </figure>
                 </div>
+                <p class="phones-hint">Pode tocar nas telas: é o app de verdade, em modo demonstração.</p>
             </div>
         </section>
 
@@ -361,7 +382,7 @@
     </a>
 
     <script src="vendor/qrcode.js" defer></script>
-    <script src="js/mais.js?v=3" defer></script>
+    <script src="js/mais.js?v=4" defer></script>
 </body>
 
 </html>
