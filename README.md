@@ -111,7 +111,7 @@ backend/
   src/routes/academy.js  grade de aulas, equipe, cadastro de pessoas (admin)
   src/routes/attendance.js  check-in do aluno, chamada do professor e QR de presença
 frontend/
-  index.html, css/site.css, js/site.js   site
+  index.html, css/mais.css, js/mais.js   site (visual próprio: cartaz de luta tailandês)
   app/                                   PWA (index, app.js, app.css, sw.js, manifest)
   admin.html, login.html, js/admin.js    painel
   vendor/qrcode.js, vendor/jsQR.js       gerar e ler QR (sem build, MIT / Apache-2.0)
