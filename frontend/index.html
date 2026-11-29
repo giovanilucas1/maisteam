@@ -8,7 +8,7 @@
     <meta name="description" content="Mais Team Muay Thai: turmas adulto, kids e feminino. Venha fazer sua aula experimental grátis.">
     <meta name="theme-color" content="#0A0808">
     <meta property="og:title" content="Mais Team · Muay Thai">
-    <meta property="og:description" content="Muay Thai para adultos, crianças e mulheres. Aula experimental grátis.">
+    <meta property="og:description" content="Oito armas. Um só time. Muay Thai para adultos, crianças e mulheres.">
     <meta property="og:image" content="img/logo.png">
     <meta property="og:type" content="website">
     <meta property="og:locale" content="pt_BR">
@@ -17,39 +17,33 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Kanit:ital,wght@0,400;0,600;0,800;0,900;1,800;1,900&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="css/mais.css?v=2">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Kanit:wght@500;600;700;800;900&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/mais.css?v=3">
 </head>
 
 <body>
     <a href="#conteudo" class="skip">Pular para o conteúdo</a>
 
-    <!-- Faixa de aviso -->
-    <div class="ribbon">
-        <span>🥊 1ª aula experimental <b>grátis</b></span>
-        <a href="#contato" data-wa="Olá! Quero agendar minha aula experimental na Mais Team.">Agendar agora →</a>
-    </div>
-
-    <!-- Cabeçalho -->
+    <!-- ==================== CABEÇALHO ==================== -->
     <header class="header" id="header">
         <div class="wrap header-in">
             <a href="#topo" class="brand" aria-label="Mais Team - início">
-                <img src="img/logo.png" alt="" width="52" height="52">
-                <span><b>MAIS TEAM</b><small>Muay Thai</small></span>
+                <img src="img/logo.png" alt="" width="46" height="46">
+                <span>Mais Team</span>
             </a>
             <nav class="nav" id="nav" aria-label="Menu principal">
                 <a href="#turmas">Turmas</a>
-                <a href="#horarios">Horários</a>
-                <a href="#app">App &amp; QR</a>
+                <a href="#agenda">Agenda</a>
+                <a href="#app">Presença QR</a>
                 <a href="#galeria">Galeria</a>
-                <a href="#patrocinadores">Patrocinadores</a>
+                <a href="#patrocinio">Patrocínio</a>
                 <a href="#contato">Contato</a>
-                <a href="app/" class="nav-app">Área do aluno</a>
+                <a href="app/" class="nav-app">Área do aluno →</a>
             </nav>
             <div class="header-cta">
-                <a href="app/" class="btn btn-line btn-sm hide-sm">Área do aluno</a>
-                <a href="#contato" class="btn btn-red btn-sm" data-wa="Olá! Quero agendar minha aula experimental na Mais Team.">Agendar aula</a>
-                <button class="menu-btn" id="menuBtn" aria-label="Abrir menu" aria-expanded="false" aria-controls="nav"><span></span><span></span></button>
+                <a href="app/" class="link-app hide-sm">Área do aluno</a>
+                <a href="#contato" class="btn btn-red btn-sm" data-wa="Olá! Quero agendar minha aula experimental na Mais Team.">Aula grátis</a>
+                <button class="menu-btn" id="menuBtn" aria-label="Abrir menu" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button>
             </div>
         </div>
     </header>
@@ -57,121 +51,131 @@
     <main id="conteudo">
         <!-- ==================== HERO ==================== -->
         <section class="hero" id="topo">
-            <div class="wrap hero-grid">
-                <div class="hero-copy">
-                    <p class="eyebrow"><span class="thai" lang="th">มวยไทย</span> A arte das oito armas</p>
-                    <h1 class="hero-title">Mais que<br><span class="red">luta.</span></h1>
-                    <p class="lead">Muay Thai para <b>adultos</b>, <b>crianças</b> e <b>mulheres</b>. Técnica de verdade,
-                        condicionamento de atleta e um time que puxa você pra cima.</p>
+            <div class="hero-text">
+                <div class="hero-text-in">
+                    <img class="hero-logo" src="img/logo.png" alt="Logo Mais Team" width="128" height="128">
+                    <p class="kicker">Academia de Muay Thai</p>
+                    <h1>Oito armas.<em>Um só time.</em></h1>
+                    <p class="lead">Punhos, cotovelos, joelhos e canelas. Muay Thai de verdade para adultos, crianças e mulheres,
+                        com professores que treinam junto com você.</p>
                     <div class="actions">
-                        <a href="#contato" class="btn btn-red" data-wa="Olá! Quero agendar minha aula experimental na Mais Team.">Quero minha aula grátis</a>
-                        <a href="#horarios" class="btn btn-line">Ver horários</a>
+                        <a href="#contato" class="btn btn-red" data-wa="Olá! Quero agendar minha aula experimental na Mais Team.">Agendar aula experimental</a>
+                        <a href="#agenda" class="btn btn-ghost">Ver agenda</a>
                     </div>
-                    <ul class="facts">
-                        <li><b>8</b><span>armas</span></li>
-                        <li><b data-class-count>15</b><span>treinos por semana</span></li>
-                        <li><b>3</b><span>turmas: adulto, kids e feminino</span></li>
-                    </ul>
+                    <p class="hero-meta"><span>Adulto</span><i>✦</i><span>Kids</span><i>✦</i><span>Feminino</span><i>✦</i><span>1ª aula grátis</span></p>
                 </div>
-
-                <div class="hero-art" aria-hidden="true">
-                    <div class="arch"><img src="img/muaythai.webp" alt="" width="600" height="760"></div>
-                    <div class="stamp"><span>1ª aula</span><b>grátis</b><span>sem custo</span></div>
-                    <img class="hero-logo" src="img/logo.png" alt="" width="130" height="130">
+            </div>
+            <div class="hero-photo">
+                <div class="frame"><img src="img/muaythai.webp" alt="Atleta da Mais Team aplicando um chute" width="900" height="1100"></div>
+                <div class="ticket" id="heroNext" aria-live="polite">
+                    <span class="ticket-label">Próxima aula</span>
+                    <b>Carregando…</b>
+                    <small>&nbsp;</small>
                 </div>
             </div>
         </section>
 
-        <!-- Valores -->
-        <div class="values" aria-label="Nossos valores">
-            <div class="values-track">
-                <span><i lang="th">๑</i>Respeito</span><span><i lang="th">๒</i>Disciplina</span><span><i lang="th">๓</i>Técnica</span>
-                <span><i lang="th">๔</i>Coragem</span><span><i lang="th">๕</i>Humildade</span><span><i lang="th">๖</i>Evolução</span>
+        <!-- ==================== MANIFESTO ==================== -->
+        <section class="manifesto">
+            <div class="wrap">
+                <p class="ornament" aria-hidden="true"><span></span>✦<span></span></p>
+                <p class="manifesto-text reveal">Na Mais Team, cada treino é um round contra a sua versão de ontem.
+                    <mark>Respeito</mark> no ringue, <mark>disciplina</mark> fora dele e um time que puxa você
+                    pra cima até o <mark>último round</mark>.</p>
+                <p class="pillars reveal"><span>Respeito</span><span>Disciplina</span><span>Técnica</span><span>Coragem</span><span>Humildade</span></p>
             </div>
-        </div>
+        </section>
 
-        <!-- ==================== TURMAS ==================== -->
+        <!-- ==================== TURMAS (vitrine) ==================== -->
         <section class="section" id="turmas">
             <div class="wrap">
-                <header class="sec-head reveal">
-                    <span class="tag">Turmas</span>
-                    <h2>Uma arte, <span class="red">três caminhos.</span></h2>
-                    <p>Todas as turmas ensinam o Muay Thai tradicional, cada uma no ritmo de quem está treinando.</p>
+                <header class="head reveal">
+                    <p class="kicker">Turmas</p>
+                    <h2>Escolha seu <em>caminho</em></h2>
                 </header>
 
-                <div class="classes">
-                    <article class="class-card reveal" style="--c: var(--muay)">
-                        <div class="class-photo"><img src="img/muaythai.webp" alt="Treino de Muay Thai adulto" loading="lazy"></div>
-                        <span class="class-num" lang="th">๑</span>
-                        <h3>Muay Thai</h3>
-                        <p>Punhos, cotovelos, joelhos e canelas. Do primeiro treino ao atleta que quer subir no ringue.</p>
-                        <p class="when" data-when="muay">Seg a Sex · 07h e 19h</p>
-                        <a href="#contato" class="more" data-wa="Olá! Quero fazer uma aula de Muay Thai na Mais Team.">Agendar aula →</a>
-                    </article>
-                    <article class="class-card reveal" style="--c: var(--kids)">
-                        <div class="class-photo"><img src="img/gym.webp" alt="Espaço da turma kids" loading="lazy"></div>
-                        <span class="class-num" lang="th">๒</span>
-                        <h3>Kids</h3>
-                        <p>Coordenação, foco e respeito de um jeito divertido, com segurança em primeiro lugar. A partir de 6 anos.</p>
-                        <p class="when" data-when="kids">Seg · Qua · Sex · 17h30</p>
-                        <a href="#contato" class="more" data-wa="Olá! Quero agendar uma aula do Muay Thai Kids na Mais Team.">Agendar aula →</a>
-                    </article>
-                    <article class="class-card reveal" style="--c: var(--fem)">
-                        <div class="class-photo"><img src="img/boxe.webp" alt="Treino da turma feminina" loading="lazy"></div>
-                        <span class="class-num" lang="th">๓</span>
-                        <h3>Feminino</h3>
-                        <p>Turma só para mulheres: condicionamento, defesa pessoal e autoestima num ambiente acolhedor.</p>
-                        <p class="when" data-when="fem">Ter · Qui · 17h30</p>
-                        <a href="#contato" class="more" data-wa="Olá! Quero agendar uma aula do Muay Thai Feminino na Mais Team.">Agendar aula →</a>
-                    </article>
+                <div class="showcase reveal" id="showcase">
+                    <div class="show-photo">
+                        <img id="showImg" src="img/muaythai.webp" alt="Turma de Muay Thai adulto" width="800" height="900">
+                        <span class="show-num" id="showNum" lang="th">๑</span>
+                    </div>
+                    <div class="show-list" role="tablist" aria-label="Turmas">
+                        <button class="show-item on" role="tab" aria-selected="true" data-mod="muay" data-img="img/muaythai.webp" data-num="๑"
+                            data-wa="Olá! Quero fazer uma aula de Muay Thai na Mais Team.">
+                            <span class="show-head"><b>Muay Thai</b><small data-when="muay">Seg a Sex · 07h e 19h</small></span>
+                            <span class="show-body">Do primeiro treino ao atleta que quer subir no ringue. Técnica tradicional, clinch, condicionamento e sparring orientado.</span>
+                        </button>
+                        <button class="show-item" role="tab" aria-selected="false" data-mod="kids" data-img="img/gym.webp" data-num="๒"
+                            data-wa="Olá! Quero agendar uma aula do Muay Thai Kids na Mais Team.">
+                            <span class="show-head"><b>Kids</b><small data-when="kids">Seg · Qua · Sex · 17h30</small></span>
+                            <span class="show-body">Coordenação, foco e respeito de um jeito divertido, com segurança em primeiro lugar. A partir de 6 anos.</span>
+                        </button>
+                        <button class="show-item" role="tab" aria-selected="false" data-mod="fem" data-img="img/boxe.webp" data-num="๓"
+                            data-wa="Olá! Quero agendar uma aula do Muay Thai Feminino na Mais Team.">
+                            <span class="show-head"><b>Feminino</b><small data-when="fem">Ter · Qui · 17h30</small></span>
+                            <span class="show-body">Turma só para mulheres: condicionamento, defesa pessoal e autoestima num ambiente acolhedor.</span>
+                        </button>
+                        <a href="#contato" class="btn btn-red" id="showCta" data-wa="Olá! Quero fazer uma aula de Muay Thai na Mais Team.">Agendar esta turma</a>
+                    </div>
                 </div>
             </div>
         </section>
 
-        <!-- ==================== HORÁRIOS (fight card) ==================== -->
-        <section class="section fightcard" id="horarios">
+        <!-- ==================== AGENDA ==================== -->
+        <section class="section agenda" id="agenda">
             <div class="wrap">
-                <header class="sec-head light reveal">
-                    <span class="tag gold">Fight card</span>
-                    <h2>Grade de <span class="gold-t">treinos.</span></h2>
-                    <p>Escolha o dia e veja o card. A grade é atualizada pelo painel da academia.</p>
+                <header class="head reveal">
+                    <p class="kicker">Agenda da semana</p>
+                    <h2>Seu horário <em>está aqui</em></h2>
+                    <p class="sub" id="live">Carregando agenda…</p>
                 </header>
 
-                <div class="live reveal" id="live" aria-live="polite">Carregando agenda...</div>
+                <div class="timeline reveal" id="timeline" aria-hidden="true"></div>
 
-                <div class="days reveal" id="days" role="tablist" aria-label="Dia da semana"></div>
-                <div class="card-list reveal" id="cardList" role="tabpanel">
-                    <p class="empty">Carregando...</p>
+                <div class="agenda-mobile">
+                    <div class="days" id="days" role="tablist" aria-label="Dia da semana"></div>
+                    <div class="day-list" id="dayList" role="tabpanel"></div>
                 </div>
-                <p class="note">Primeira vez? Avise pelo WhatsApp antes para separarmos luva e caneleira.</p>
+
+                <ul class="legend">
+                    <li style="--c: var(--muay)">Muay Thai</li><li style="--c: var(--kids)">Kids</li>
+                    <li style="--c: var(--fem)">Feminino</li><li style="--c: var(--spar)">Sparring</li>
+                </ul>
             </div>
         </section>
 
-        <!-- ==================== APP + QR ==================== -->
+        <!-- ==================== PRESENÇA QR ==================== -->
         <section class="section app" id="app">
             <div class="wrap app-grid">
-                <div class="qr-poster reveal">
-                    <div class="qr-poster-in">
-                        <img src="img/logo.png" alt="" width="64" height="64">
-                        <b>Marque sua presença</b>
-                        <div class="qr-demo" id="qrDemo" role="img" aria-label="QR code para criar sua conta no app"></div>
-                        <span>Aponte a câmera para criar sua conta</span>
-                    </div>
-                    <div class="scan-badge">📷 Presença via QR ✓</div>
-                </div>
                 <div class="app-copy reveal">
-                    <span class="tag">App do aluno</span>
-                    <h2>Chegou, <span class="red">escaneou,</span> treinou.</h2>
-                    <p class="lead">Instale o app da Mais Team no celular (sem loja) e esqueça a lista de papel.</p>
+                    <p class="kicker">App do aluno</p>
+                    <h2>Seu ingresso <em>pro treino</em></h2>
+                    <p class="lead">Chegou na academia? Abra o app, escaneie o QR da aula e pronto: presença marcada,
+                        sequência de semanas atualizada. Sem lista de papel, sem fila.</p>
                     <ol class="steps">
-                        <li><b>Crie sua conta</b><span>Nome, celular e senha. Leva 30 segundos.</span></li>
-                        <li><b>Escaneie o QR na academia</b><span>Ao chegar, aponte o celular para o QR da aula e sua presença entra na hora.</span></li>
-                        <li><b>Acompanhe sua evolução</b><span>Treinos no mês, semanas seguidas e histórico de cada turma.</span></li>
+                        <li><b>Crie sua conta</b>Nome, celular e senha. Leva 30 segundos.</li>
+                        <li><b>Escaneie o QR</b>Na tela do professor ou no cartaz da recepção.</li>
+                        <li><b>Veja sua evolução</b>Treinos no mês, semanas seguidas e histórico.</li>
                     </ol>
                     <div class="actions">
                         <a href="app/?cadastro" class="btn btn-red">Criar conta grátis</a>
-                        <a href="app/" class="btn btn-line">Já tenho conta</a>
+                        <a href="app/" class="btn btn-ghost">Já tenho conta</a>
                     </div>
+                </div>
+
+                <div class="pass reveal" aria-label="Exemplo de ingresso com QR code">
+                    <div class="pass-top">
+                        <img src="img/logo.png" alt="" width="44" height="44">
+                        <div><small>Mais Team · Muay Thai</small><b>Ingresso do treino</b></div>
+                    </div>
+                    <div class="pass-row">
+                        <div><small>Aluno</small><b>Você</b></div>
+                        <div><small>Turma</small><b>Muay Thai</b></div>
+                        <div><small>Horário</small><b>19:00</b></div>
+                    </div>
+                    <div class="pass-cut" aria-hidden="true"></div>
+                    <div class="pass-qr"><div id="qrDemo" role="img" aria-label="QR code para criar sua conta"></div></div>
+                    <p class="pass-foot">Aponte a câmera para criar sua conta</p>
                 </div>
             </div>
         </section>
@@ -179,76 +183,82 @@
         <!-- ==================== EQUIPE ==================== -->
         <section class="section team" id="equipe" hidden>
             <div class="wrap">
-                <header class="sec-head reveal">
-                    <span class="tag">Equipe</span>
-                    <h2>Nossos <span class="red">Kru.</span></h2>
-                    <p>Os professores que estão com você em cada round.</p>
+                <header class="head reveal">
+                    <p class="kicker">Equipe</p>
+                    <h2>Nossos <em>Kru</em></h2>
                 </header>
                 <div class="team-grid" id="teamGrid"></div>
             </div>
         </section>
 
         <!-- ==================== GALERIA ==================== -->
-        <section class="section" id="galeria">
+        <section class="section gallery-sec" id="galeria">
             <div class="wrap">
-                <header class="sec-head reveal">
-                    <span class="tag">Galeria</span>
-                    <h2>Por dentro da <span class="red">Mais Team.</span></h2>
-                    <p>Treinos, graduações e eventos.</p>
+                <header class="head head-row reveal">
+                    <div>
+                        <p class="kicker">Galeria</p>
+                        <h2>Por dentro <em>da academia</em></h2>
+                    </div>
+                    <a href="#" class="link-gold" data-social-link="instagram" hidden>Mais no Instagram ↗</a>
                 </header>
                 <div class="gallery" id="gallery">
-                    <figure class="g-item"><img src="img/muaythai.webp" alt="Treino de Muay Thai" loading="lazy"></figure>
-                    <figure class="g-item"><img src="img/gym.webp" alt="Academia" loading="lazy"></figure>
-                    <figure class="g-item"><img src="img/boxe.webp" alt="Treino" loading="lazy"></figure>
+                    <figure class="g-item g-big"><img src="img/muaythai.webp" alt="Treino de Muay Thai" loading="lazy"></figure>
+                    <figure class="g-item"><img src="img/gym.webp" alt="Espaço da academia" loading="lazy"></figure>
+                    <figure class="g-item"><img src="img/boxe.webp" alt="Treino com manopla" loading="lazy"></figure>
                 </div>
             </div>
         </section>
 
-        <!-- ==================== PATROCINADORES ==================== -->
-        <section class="section sponsors" id="patrocinadores">
+        <!-- ==================== PATROCÍNIO ==================== -->
+        <section class="section sponsor-sec" id="patrocinio">
             <div class="wrap">
-                <header class="sec-head reveal">
-                    <span class="tag">Patrocinadores</span>
-                    <h2>Quem está no <span class="red">nosso corner.</span></h2>
-                    <p>Empresas que acreditam no esporte e fortalecem a Mais Team.</p>
+                <header class="head reveal">
+                    <p class="kicker">Patrocínio</p>
+                    <h2>Quem fortalece <em>o time</em></h2>
                 </header>
 
-                <article class="official reveal">
-                    <div class="official-art">
-                        <span class="ring r1"></span><span class="ring r2"></span>
-                        <img src="img/pragsense-emblem.webp" alt="" width="260" height="260" loading="lazy">
+                <article class="master reveal">
+                    <span class="master-badge">Patrocinador Master</span>
+                    <div class="master-logo">
+                        <img src="img/pragsense-emblem.webp" alt="" width="200" height="200" loading="lazy">
                     </div>
-                    <div class="official-body">
-                        <span class="official-tag"><i></i>Patrocinador oficial</span>
+                    <div class="master-name">
                         <h3>Prag<span>Sense</span></h3>
-                        <p class="official-sub">Agrotech</p>
-                        <p>Tecnologia que protege o campo e fortalece quem treina. A PragSense apoia a Mais Team para levar
-                            o Muay Thai a cada vez mais gente.</p>
+                        <p>Agrotech · Tecnologia para o campo</p>
+                    </div>
+                    <div class="master-text">
+                        <p>A PragSense une tecnologia e campo, e acredita no esporte como ferramenta de transformação.
+                            É ela que fortalece a Mais Team para levar o Muay Thai a cada vez mais gente.</p>
+                        <a href="https://pragsense.com.br" target="_blank" rel="noopener" class="link-gold">Conhecer a PragSense ↗</a>
                     </div>
                 </article>
 
                 <div class="sponsor-grid" id="sponsorGrid">
                     <a href="#contato" class="sponsor-slot" data-wa="Olá! Tenho interesse em patrocinar a Mais Team.">
-                        <b>+</b><span>Sua marca aqui</span><small>Seja patrocinador</small>
+                        <span>Sua marca no time</span><small>Seja patrocinador da Mais Team →</small>
                     </a>
                 </div>
             </div>
         </section>
 
         <!-- ==================== DEPOIMENTOS ==================== -->
-        <section class="section quotes">
+        <section class="section voices">
             <div class="wrap">
-                <header class="sec-head reveal">
-                    <span class="tag">Quem treina</span>
-                    <h2>Palavra de <span class="red">aluno.</span></h2>
-                </header>
-                <div class="quote-grid">
-                    <figure class="quote reveal"><blockquote>"A Mais Team mudou minha rotina. Além de aprender a lutar, ganhei disciplina e uma família."</blockquote>
-                        <figcaption><b>Carlos S.</b><span>Muay Thai adulto</span></figcaption></figure>
-                    <figure class="quote reveal"><blockquote>"A turma feminina é incrível. Me sinto mais forte e mais segura a cada treino."</blockquote>
-                        <figcaption><b>Ana P.</b><span>Turma feminino</span></figcaption></figure>
-                    <figure class="quote reveal"><blockquote>"Meu filho era tímido e hoje chega no treino contando os dias. Respeito e foco de verdade."</blockquote>
-                        <figcaption><b>Juliana M.</b><span>Mãe de aluno kids</span></figcaption></figure>
+                <div class="voice-box reveal">
+                    <p class="kicker">Quem treina</p>
+                    <div class="voice-track" id="voices">
+                        <figure class="voice on"><blockquote>A Mais Team mudou minha rotina. Além de aprender a lutar, ganhei disciplina e uma família.</blockquote>
+                            <figcaption><b>Carlos S.</b> · Muay Thai adulto</figcaption></figure>
+                        <figure class="voice"><blockquote>A turma feminina é incrível. Me sinto mais forte e mais segura a cada treino.</blockquote>
+                            <figcaption><b>Ana P.</b> · Turma feminino</figcaption></figure>
+                        <figure class="voice"><blockquote>Meu filho era tímido e hoje conta os dias para o treino. Respeito e foco de verdade.</blockquote>
+                            <figcaption><b>Juliana M.</b> · Mãe de aluno kids</figcaption></figure>
+                    </div>
+                    <div class="voice-nav">
+                        <button id="vPrev" aria-label="Depoimento anterior">←</button>
+                        <div class="voice-dots" id="vDots"></div>
+                        <button id="vNext" aria-label="Próximo depoimento">→</button>
+                    </div>
                 </div>
             </div>
         </section>
@@ -256,45 +266,50 @@
         <!-- ==================== FAQ ==================== -->
         <section class="section faq" id="faq">
             <div class="wrap faq-grid">
-                <header class="sec-head left reveal">
-                    <span class="tag">Dúvidas</span>
-                    <h2>Antes do <span class="red">primeiro round.</span></h2>
-                    <p>Não achou sua pergunta? Chama no WhatsApp.</p>
-                    <a href="#contato" class="btn btn-line" data-wa="Olá! Tenho uma dúvida sobre os treinos da Mais Team.">Perguntar no WhatsApp</a>
+                <header class="head left reveal">
+                    <p class="kicker">Dúvidas</p>
+                    <h2>Antes do <em>primeiro round</em></h2>
+                    <p class="sub">Não achou sua pergunta?</p>
+                    <a href="#contato" class="link-gold" data-wa="Olá! Tenho uma dúvida sobre os treinos da Mais Team.">Pergunte no WhatsApp ↗</a>
                 </header>
                 <div class="faq-list reveal">
-                    <details><summary>A primeira aula é mesmo grátis?</summary>
+                    <details><summary><span>01</span>A primeira aula é mesmo grátis?</summary>
                         <p>Sim. A aula experimental é gratuita e sem compromisso. Chama no WhatsApp para agendar e saber os valores dos planos.</p></details>
-                    <details><summary>Preciso ter experiência?</summary>
+                    <details><summary><span>02</span>Preciso ter experiência?</summary>
                         <p>Não. A maioria começa do zero. O professor adapta o treino para o seu nível.</p></details>
-                    <details><summary>Qual a idade mínima?</summary>
+                    <details><summary><span>03</span>Qual a idade mínima?</summary>
                         <p>A turma Kids recebe crianças a partir de 6 anos, e as turmas adulto a partir de 14. Menores precisam de autorização dos responsáveis.</p></details>
-                    <details><summary>O que levo para o primeiro treino?</summary>
-                        <p>Roupa confortável e água. Luvas e caneleiras podem ser emprestadas na aula experimental. Depois orientamos sobre o equipamento próprio.</p></details>
-                    <details><summary>Como funciona a presença pelo QR code?</summary>
-                        <p>Crie sua conta na Área do aluno. Ao chegar, abra o app e toque em <b>Escanear QR</b> (ou aponte a câmera do celular para o QR da academia). A presença entra na hora e conta na sua evolução.</p></details>
+                    <details><summary><span>04</span>O que levo para o primeiro treino?</summary>
+                        <p>Roupa confortável e água. Luvas e caneleiras podem ser emprestadas na aula experimental.</p></details>
+                    <details><summary><span>05</span>Como funciona a presença pelo QR code?</summary>
+                        <p>Crie sua conta na Área do aluno. Ao chegar, abra o app e toque em <b>Escanear QR</b>, ou aponte a câmera do celular para o QR da academia. A presença entra na hora.</p></details>
                 </div>
             </div>
         </section>
 
         <!-- ==================== CONTATO ==================== -->
-        <section class="section contact" id="contato">
-            <div class="wrap contact-grid">
-                <div class="contact-copy reveal">
-                    <span class="tag gold">Contato</span>
-                    <h2>Bora pro<br><span class="gold-t">primeiro treino?</span></h2>
-                    <p>Preencha e o WhatsApp abre com a mensagem pronta.</p>
-                    <ul class="info">
-                        <li><span>📍</span><div><b>Endereço</b><em data-setting="address">Endereço da academia</em></div></li>
-                        <li><span>🕖</span><div><b>Treinos</b><em>Segunda a sexta · 7h, 17h30 e 19h</em></div></li>
-                        <li id="waRow" hidden><span>💬</span><div><b>WhatsApp</b><a href="#" id="waLink" target="_blank" rel="noopener"></a></div></li>
-                    </ul>
+        <section class="contact" id="contato">
+            <div class="contact-map">
+                <iframe id="map" title="Mapa: localização da Mais Team" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+                    src="https://www.google.com/maps?q=Brasil&output=embed"></iframe>
+                <div class="map-card">
+                    <b>Mais Team</b>
+                    <span data-setting="address">Endereço da academia</span>
+                    <span>Seg a Sex · 7h, 17h30 e 19h</span>
+                    <a href="#" id="waLink" target="_blank" rel="noopener" hidden></a>
                 </div>
-                <form class="form reveal" id="waForm" novalidate>
-                    <label>Seu nome<input id="fName" autocomplete="name" required placeholder="Nome completo"></label>
-                    <label>Celular / WhatsApp<input id="fPhone" type="tel" inputmode="numeric" autocomplete="tel" maxlength="15" required placeholder="(35) 99999-9999"></label>
+            </div>
+            <div class="contact-form">
+                <p class="kicker">Contato</p>
+                <h2>Bora pro <em>primeiro treino?</em></h2>
+                <p class="sub">Preencha e o WhatsApp abre com a mensagem pronta.</p>
+                <form class="form" id="waForm" novalidate>
+                    <div class="row2">
+                        <label>Seu nome<input id="fName" autocomplete="name" required placeholder="Nome completo"></label>
+                        <label>Celular<input id="fPhone" type="tel" inputmode="numeric" autocomplete="tel" maxlength="15" required placeholder="(35) 99999-9999"></label>
+                    </div>
                     <fieldset>
-                        <legend>Turma de interesse</legend>
+                        <legend>Turma</legend>
                         <div class="pills">
                             <label><input type="radio" name="turma" value="Muay Thai" checked><span>Muay Thai</span></label>
                             <label><input type="radio" name="turma" value="Muay Thai Kids"><span>Kids</span></label>
@@ -307,37 +322,33 @@
                     <p class="form-note" id="formNote"></p>
                 </form>
             </div>
-            <div class="wrap">
-                <div class="map reveal"><iframe id="map" title="Mapa: localização da Mais Team" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
-                        src="https://www.google.com/maps?q=Brasil&output=embed"></iframe></div>
-            </div>
         </section>
     </main>
 
+    <!-- ==================== RODAPÉ ==================== -->
     <footer class="footer">
-        <div class="wrap footer-in">
-            <div class="footer-brand">
-                <img src="img/logo.png" alt="Mais Team" width="72" height="72" loading="lazy">
-                <div><b>MAIS TEAM</b><span>Muay Thai</span><span data-setting="address">Endereço da academia</span></div>
+        <div class="wrap">
+            <div class="footer-top">
+                <img src="img/logo.png" alt="Mais Team" width="88" height="88" loading="lazy">
+                <p class="ornament" aria-hidden="true"><span></span>✦<span></span></p>
+                <nav class="footer-nav" aria-label="Rodapé">
+                    <a href="#turmas">Turmas</a><a href="#agenda">Agenda</a><a href="#app">Presença QR</a>
+                    <a href="#patrocinio">Patrocínio</a><a href="#faq">Dúvidas</a><a href="#contato">Contato</a>
+                    <a href="app/">Área do aluno</a><a href="admin.html">Admin</a>
+                </nav>
+                <div class="socials">
+                    <a href="#" data-social="instagram" target="_blank" rel="noopener" aria-label="Instagram" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a>
+                    <a href="#" data-social="facebook" target="_blank" rel="noopener" aria-label="Facebook" hidden><svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 8h3V4h-3c-2.8 0-4 1.8-4 4.3V10H7v4h3v8h4v-8h3l1-4h-4V8.6c0-.4.3-.6.6-.6z"/></svg></a>
+                    <a href="#" data-social="youtube" target="_blank" rel="noopener" aria-label="YouTube" hidden><svg viewBox="0 0 24 24" fill="currentColor"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .6 12 31 31 0 0 0 1 16.8a3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .4-4.8 31 31 0 0 0-.4-4.8zM9.7 15.1V8.9l5.8 3.1-5.8 3.1z"/></svg></a>
+                </div>
             </div>
-            <nav class="footer-nav" aria-label="Rodapé">
-                <a href="#turmas">Turmas</a><a href="#horarios">Horários</a><a href="#app">App</a>
-                <a href="#patrocinadores">Patrocinadores</a><a href="#faq">Dúvidas</a><a href="#contato">Contato</a>
-                <a href="app/">Área do aluno</a><a href="admin.html">Admin</a>
-            </nav>
-            <div class="socials">
-                <a href="#" data-social="instagram" target="_blank" rel="noopener" aria-label="Instagram" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a>
-                <a href="#" data-social="facebook" target="_blank" rel="noopener" aria-label="Facebook" hidden><svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 8h3V4h-3c-2.8 0-4 1.8-4 4.3V10H7v4h3v8h4v-8h3l1-4h-4V8.6c0-.4.3-.6.6-.6z"/></svg></a>
-                <a href="#" data-social="youtube" target="_blank" rel="noopener" aria-label="YouTube" hidden><svg viewBox="0 0 24 24" fill="currentColor"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .6 12 31 31 0 0 0 1 16.8a3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .4-4.8 31 31 0 0 0-.4-4.8zM9.7 15.1V8.9l5.8 3.1-5.8 3.1z"/></svg></a>
+            <div class="footer-bottom">
+                <p>© <span id="year">2026</span> Mais Team · Muay Thai</p>
+                <p>Patrocínio master <b>PragSense</b> · Desenvolvido por <b>PragSense</b></p>
             </div>
-        </div>
-        <div class="wrap footer-bottom">
-            <p>© <span id="year">2026</span> Mais Team. Todos os direitos reservados.</p>
-            <p>Desenvolvido por <b>PragSense</b></p>
         </div>
     </footer>
 
-    <!-- Lightbox -->
     <dialog class="lightbox" id="lightbox" aria-label="Visualizar mídia">
         <button class="lb-close" id="lbClose" aria-label="Fechar">✕</button>
         <button class="lb-nav prev" id="lbPrev" aria-label="Anterior">‹</button>
@@ -345,13 +356,12 @@
         <div class="lb-body" id="lbBody"></div>
     </dialog>
 
-    <a href="#contato" class="wa-float" id="waFloat" target="_blank" rel="noopener" data-wa="Olá! Gostaria de saber mais sobre os treinos da Mais Team." hidden>
-        <svg width="22" height="22" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M13.6 2.3A7.9 7.9 0 0 0 8 0C3.6 0 .1 3.6.1 7.9c0 1.4.4 2.8 1 4L0 16l4.2-1.1c1.2.6 2.5 1 3.8 1 4.4 0 7.9-3.6 7.9-7.9 0-2.1-.8-4.1-2.3-5.6zM8 14.5c-1.2 0-2.4-.3-3.4-.9l-.2-.1-2.5.7.7-2.4-.2-.3a6.6 6.6 0 0 1-1-3.5C1.4 4.4 4.4 1.4 8 1.4c1.8 0 3.4.7 4.7 1.9a6.6 6.6 0 0 1 1.9 4.7c0 3.6-3 6.5-6.6 6.5zm3.6-4.900c-.2-.1-1.2-.6-1.4-.6-.2-.1-.3-.1-.4.1l-.6.8c-.1.1-.2.1-.4 0-.2-.1-.8-.3-1.6-1-.6-.5-1-1.2-1.1-1.4-.1-.2 0-.3.1-.4l.3-.3.2-.3v-.4l-.6-1.5c-.2-.4-.3-.3-.4-.3h-.4a.7.7 0 0 0-.5.2c-.2.2-.7.7-.7 1.7s.7 1.9.8 2c.1.1 1.4 2.1 3.4 3 .5.2.8.3 1.1.4.5.2.9.1 1.2.1.4-.1 1.2-.5 1.300-.9.2-.5.2-.9.1-.9l-.4-.3z"/></svg>
-        <span>Agendar aula</span>
+    <a href="#contato" class="wa-float" id="waFloat" target="_blank" rel="noopener" data-wa="Olá! Gostaria de saber mais sobre os treinos da Mais Team." aria-label="Falar no WhatsApp" hidden>
+        <svg width="24" height="24" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M13.6 2.3A7.9 7.9 0 0 0 8 0C3.6 0 .1 3.6.1 7.9c0 1.4.4 2.8 1 4L0 16l4.2-1.1c1.2.6 2.5 1 3.8 1 4.4 0 7.9-3.6 7.9-7.9 0-2.1-.8-4.1-2.3-5.6zM8 14.5c-1.2 0-2.4-.3-3.4-.9l-.2-.1-2.5.7.7-2.4-.2-.3a6.6 6.6 0 0 1-1-3.5C1.4 4.4 4.4 1.4 8 1.4c1.8 0 3.4.7 4.7 1.9a6.6 6.6 0 0 1 1.9 4.7c0 3.6-3 6.5-6.6 6.5zm3.6-4.9c-.2-.1-1.2-.6-1.4-.6-.2-.1-.3-.1-.4.1l-.6.8c-.1.1-.2.1-.4 0-.2-.1-.8-.3-1.6-1-.6-.5-1-1.2-1.1-1.4-.1-.2 0-.3.1-.4l.3-.3.2-.3v-.4l-.6-1.5c-.2-.4-.3-.3-.4-.3h-.4a.7.7 0 0 0-.5.2c-.2.2-.7.7-.7 1.7s.7 1.9.8 2c.1.1 1.4 2.1 3.4 3 .5.2.8.3 1.1.4.5.2.9.1 1.2.1.4-.1 1.2-.5 1.3-.9.2-.5.2-.9.1-.9l-.4-.3z"/></svg>
     </a>
 
     <script src="vendor/qrcode.js" defer></script>
-    <script src="js/mais.js?v=2" defer></script>
+    <script src="js/mais.js?v=3" defer></script>
 </body>
 
 </html>
