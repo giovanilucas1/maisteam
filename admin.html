@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex">
+    <title>Painel Admin - Mais Team</title>
+    <link rel="icon" type="image/png" href="img/logo.png">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/admin.css">
+    <script src="js/auth.js"></script>
+    <script>if (!Auth.get()) window.location.replace('login.html');</script>
+</head>
+
+<body>
+    <div class="container">
+        <header class="admin-header">
+            <a href="./" class="brand">
+                <img src="img/logo.png" alt="" width="44" height="44">
+                <h1>Mais <span>Team</span><small>Painel administrativo</small></h1>
+            </a>
+            <div class="header-actions">
+                <span class="who" id="who"></span>
+                <a href="./" class="btn btn-ghost btn-sm" target="_blank" rel="noopener">Ver site ↗</a>
+                <button class="btn btn-ghost btn-sm" id="logoutBtn">Sair</button>
+            </div>
+        </header>
+
+        <div class="tabs" role="tablist">
+            <button class="tab-btn" role="tab" data-tab="classes" aria-selected="false">Horários</button>
+            <button class="tab-btn" role="tab" data-tab="teachers" aria-selected="false">Professores</button>
+            <button class="tab-btn" role="tab" data-tab="students" aria-selected="false">Alunos</button>
+            <button class="tab-btn" role="tab" data-tab="qr" aria-selected="false">QR Code</button>
+            <button class="tab-btn" role="tab" data-tab="gallery" aria-selected="true">Galeria</button>
+            <button class="tab-btn" role="tab" data-tab="sponsors" aria-selected="false">Patrocinadores</button>
+            <button class="tab-btn" role="tab" data-tab="settings" aria-selected="false">Contato e redes</button>
+            <button class="tab-btn" role="tab" data-tab="account" aria-selected="false">Minha conta</button>
+        </div>
+
+        <!-- ==================== GALERIA ==================== -->
+        <section id="tab-gallery" role="tabpanel" class="panel-grid">
+            <div class="panel panel-sticky">
+                <h2><span id="galleryFormTitle">Adicionar à galeria</span><span class="badge edit" id="galleryEditBadge" hidden>Editando</span></h2>
+                <form id="galleryForm">
+                    <div class="form-group">
+                        <label for="galleryType">Tipo</label>
+                        <select id="galleryType" name="type">
+                            <option value="image">Foto</option>
+                            <option value="video">Vídeo do YouTube</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="galleryTitle">Título</label>
+                        <input type="text" id="galleryTitle" name="title" maxlength="120" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="galleryDesc">Descrição <span class="hint" style="display:inline">(opcional)</span></label>
+                        <textarea id="galleryDesc" name="description" maxlength="500"></textarea>
+                    </div>
+
+                    <div class="form-group" id="imageGroup">
+                        <label for="galleryFile">Foto</label>
+                        <input type="file" id="galleryFile" name="image" accept="image/jpeg,image/png,image/gif,image/webp">
+                        <span class="hint" id="galleryFileHint">JPG, PNG, GIF ou WEBP até 10 MB.</span>
+                        <div class="preview" id="galleryPreview" hidden><img alt="Pré-visualização"></div>
+                    </div>
+
+                    <div class="form-group" id="videoGroup" hidden>
+                        <label for="galleryUrl">Link do YouTube</label>
+                        <input type="url" id="galleryUrl" name="url" placeholder="https://www.youtube.com/watch?v=...">
+                        <span class="hint">Aceita links normais, youtu.be e Shorts.</span>
+                        <div class="preview" id="videoPreview" hidden><img alt="Miniatura do vídeo"></div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="galleryOrder">Ordem</label>
+                            <input type="number" id="galleryOrder" name="order" value="0">
+                            <span class="hint">Menor aparece primeiro.</span>
+                        </div>
+                        <div class="form-group" style="display:flex;align-items:center;">
+                            <label class="check"><input type="checkbox" id="galleryActive" name="active" checked> Visível no site</label>
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary" id="gallerySubmit">Adicionar</button>
+                        <button type="button" class="btn btn-ghost" id="galleryCancel" hidden>Cancelar</button>
+                    </div>
+                </form>
+            </div>
+
+            <div>
+                <div class="list-toolbar">
+                    <h2 style="font-size:1.1rem">Itens da galeria</h2>
+                    <span class="count" id="galleryCount"></span>
+                </div>
+                <div class="item-list" id="galleryList"><p class="empty">Carregando...</p></div>
+            </div>
+        </section>
+
+        <!-- ==================== PATROCINADORES ==================== -->
+        <section id="tab-sponsors" role="tabpanel" class="panel-grid" hidden>
+            <div class="panel panel-sticky">
+                <h2><span id="sponsorFormTitle">Adicionar patrocinador</span><span class="badge edit" id="sponsorEditBadge" hidden>Editando</span></h2>
+                <form id="sponsorForm">
+                    <div class="form-group">
+                        <label for="sponsorName">Nome</label>
+                        <input type="text" id="sponsorName" name="name" maxlength="80" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="sponsorLink">Site ou Instagram <span class="hint" style="display:inline">(opcional)</span></label>
+                        <input type="url" id="sponsorLink" name="link" placeholder="https://...">
+                    </div>
+                    <div class="form-group">
+                        <label for="sponsorLogo">Logo <span class="hint" style="display:inline">(opcional)</span></label>
+                        <input type="file" id="sponsorLogo" name="logo" accept="image/jpeg,image/png,image/gif,image/webp">
+                        <span class="hint">Prefira PNG com fundo transparente.</span>
+                        <div class="preview" id="sponsorPreview" hidden><img alt="Logo"></div>
+                        <label class="check" id="removeLogoWrap" style="margin-top:0.5rem" hidden>
+                            <input type="checkbox" id="sponsorRemoveLogo"> Remover logo atual
+                        </label>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="sponsorOrder">Ordem</label>
+                            <input type="number" id="sponsorOrder" name="order" value="0">
+                        </div>
+                        <div class="form-group" style="display:flex;align-items:center;">
+                            <label class="check"><input type="checkbox" id="sponsorActive" name="active" checked> Visível no site</label>
+                        </div>
+                    </div>
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary" id="sponsorSubmit">Adicionar</button>
+                        <button type="button" class="btn btn-ghost" id="sponsorCancel" hidden>Cancelar</button>
+                    </div>
+                </form>
+            </div>
+
+            <div>
+                <div class="list-toolbar">
+                    <h2 style="font-size:1.1rem">Patrocinadores</h2>
+                    <span class="count" id="sponsorCount"></span>
+                </div>
+                <div class="item-list" id="sponsorList"><p class="empty">Carregando...</p></div>
+            </div>
+        </section>
+
+        <!-- ==================== HORÁRIOS ==================== -->
+        <section id="tab-classes" role="tabpanel" class="panel-grid" hidden>
+            <div class="panel panel-sticky">
+                <h2><span id="classFormTitle">Nova aula</span><span class="badge edit" id="classEditBadge" hidden>Editando</span></h2>
+                <form id="classForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="clsModality">Modalidade</label>
+                            <select id="clsModality">
+                                <option value="muay">Muay Thai</option>
+                                <option value="kids">Muay Thai Kids</option>
+                                <option value="fem">Muay Thai Feminino</option>
+                                <option value="spar">Sparring</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="clsWeekday">Dia</label>
+                            <select id="clsWeekday">
+                                <option value="1">Segunda</option><option value="2">Terça</option><option value="3">Quarta</option>
+                                <option value="4">Quinta</option><option value="5">Sexta</option><option value="6">Sábado</option><option value="0">Domingo</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group"><label for="clsStart">Início</label><input type="time" id="clsStart" value="19:00" required></div>
+                        <div class="form-group"><label for="clsEnd">Fim</label><input type="time" id="clsEnd" value="20:30" required></div>
+                    </div>
+                    <div class="form-group">
+                        <label for="clsProfessor">Professor</label>
+                        <select id="clsProfessor"><option value="">— Sem professor definido —</option></select>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="clsCapacity">Vagas</label>
+                            <input type="number" id="clsCapacity" min="1" placeholder="Sem limite">
+                        </div>
+                        <div class="form-group" style="display:flex;align-items:center;">
+                            <label class="check"><input type="checkbox" id="clsActive" checked> Ativa</label>
+                        </div>
+                    </div>
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary" id="classSubmit">Adicionar aula</button>
+                        <button type="button" class="btn btn-ghost" id="classCancel" hidden>Cancelar</button>
+                    </div>
+                </form>
+            </div>
+            <div>
+                <div class="list-toolbar">
+                    <h2 style="font-size:1.1rem">Grade semanal</h2>
+                    <span class="count" id="classCount"></span>
+                </div>
+                <div id="classList"><p class="empty">Carregando...</p></div>
+            </div>
+        </section>
+
+        <!-- ==================== PROFESSORES ==================== -->
+        <section id="tab-teachers" role="tabpanel" class="panel-grid" hidden>
+            <div class="panel panel-sticky">
+                <h2><span id="teacherFormTitle">Novo professor</span><span class="badge edit" id="teacherEditBadge" hidden>Editando</span></h2>
+                <form id="teacherForm">
+                    <div class="form-group"><label for="tName">Nome</label><input type="text" id="tName" maxlength="80" required></div>
+                    <div class="form-row">
+                        <div class="form-group"><label for="tPhone">Celular (login)</label><input type="tel" id="tPhone" placeholder="(35) 99999-9999" required></div>
+                        <div class="form-group"><label for="tPassword" id="tPasswordLabel">Senha inicial</label><input type="text" id="tPassword" autocomplete="off" placeholder="mín. 6 caracteres"></div>
+                    </div>
+                    <div class="form-group"><label for="tBelt">Graduação</label><input type="text" id="tBelt" placeholder="Ex: Faixa preta 2º grau"></div>
+                    <div class="form-group">
+                        <label>Modalidades</label>
+                        <div class="checks" id="tMods">
+                            <label class="check"><input type="checkbox" value="muay"> Muay Thai</label>
+                            <label class="check"><input type="checkbox" value="kids"> Muay Thai Kids</label>
+                            <label class="check"><input type="checkbox" value="fem"> Muay Thai Feminino</label>
+                            <label class="check"><input type="checkbox" value="spar"> Sparring</label>
+                        </div>
+                    </div>
+                    <div class="form-group"><label for="tBio">Sobre (aparece no site)</label><textarea id="tBio" maxlength="400"></textarea></div>
+                    <div class="form-group">
+                        <label for="tPhoto">Foto</label>
+                        <input type="file" id="tPhoto" accept="image/jpeg,image/png,image/webp">
+                        <div class="preview" id="tPreview" hidden><img alt="Foto"></div>
+                    </div>
+                    <div class="form-row">
+                        <label class="check"><input type="checkbox" id="tShow" checked> Mostrar no site</label>
+                        <label class="check"><input type="checkbox" id="tActive" checked> Conta ativa</label>
+                    </div>
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary" id="teacherSubmit">Adicionar professor</button>
+                        <button type="button" class="btn btn-ghost" id="teacherCancel" hidden>Cancelar</button>
+                    </div>
+                    <p class="hint" style="margin-top:0.75rem">O professor entra em <strong>/app</strong> com o celular e a senha, e faz a chamada das aulas por lá.</p>
+                </form>
+            </div>
+            <div>
+                <div class="list-toolbar">
+                    <h2 style="font-size:1.1rem">Equipe</h2>
+                    <span class="count" id="teacherCount"></span>
+                </div>
+                <div class="item-list" id="teacherList"><p class="empty">Carregando...</p></div>
+            </div>
+        </section>
+
+        <!-- ==================== ALUNOS ==================== -->
+        <section id="tab-students" role="tabpanel" hidden>
+            <div class="list-toolbar">
+                <input type="text" id="studentSearch" placeholder="Buscar aluno por nome ou celular" style="max-width:360px">
+                <span class="count" id="studentCount"></span>
+            </div>
+            <p class="hint" style="margin-bottom:1rem">Os alunos criam a conta sozinhos em <strong>/app</strong>. Aqui você pode desativar, redefinir senha ou excluir.</p>
+            <div class="item-list" id="studentList"><p class="empty">Carregando...</p></div>
+        </section>
+
+        <!-- ==================== QR CODE ==================== -->
+        <section id="tab-qr" role="tabpanel" class="panel-grid" hidden>
+            <div class="panel">
+                <h2>QR fixo da recepção</h2>
+                <p class="hint" style="margin-bottom:1rem">Imprima e cole na entrada. O aluno escaneia com o app (ou com a câmera do celular) e a presença
+                    vai para a aula que estiver acontecendo: de <strong>30 min antes</strong> até o <strong>fim</strong> de cada aula.
+                    Se duas turmas estiverem no mesmo horário, o app pergunta qual.</p>
+                <div class="qr-fixed" id="qrFixed"><p class="empty">Carregando...</p></div>
+                <div class="form-actions" style="flex-wrap:wrap">
+                    <button class="btn btn-primary" id="qrPrint" disabled>Imprimir cartaz</button>
+                    <button class="btn btn-ghost" id="qrDownload" disabled>Baixar SVG</button>
+                    <button class="btn btn-danger" id="qrRegen" disabled>Gerar novo QR</button>
+                </div>
+                <span class="hint">"Gerar novo QR" invalida o impresso. Use se alguém espalhar foto do QR para marcar presença de casa.</span>
+            </div>
+            <div class="panel">
+                <h2>QR da aula (mais seguro)</h2>
+                <p class="hint">O professor abre o app, vai em <strong>Chamada</strong>, abre a aula de hoje e toca em
+                    <strong>Mostrar QR da aula</strong>. O código troca a cada 15 segundos (foto não adianta) e a lista de quem
+                    chegou aparece ao vivo na tela.</p>
+                <ul class="qr-steps">
+                    <li>Deixe um celular ou tablet na entrada com o QR aberto. A tela não apaga enquanto ele estiver aberto.</li>
+                    <li>Quem esqueceu o celular continua sendo marcado à mão na Chamada.</li>
+                    <li>Na Chamada, quem marcou pelo QR aparece como <strong>Presente · via QR 📷</strong>.</li>
+                </ul>
+                <div class="form-actions"><a class="btn btn-ghost" href="app/#chamada" target="_blank" rel="noopener">Abrir a Chamada no app ↗</a></div>
+            </div>
+        </section>
+
+        <!-- ==================== CONFIGURAÇÕES ==================== -->
+        <section id="tab-settings" role="tabpanel" hidden>
+            <div class="panel" style="max-width:640px">
+                <h2>Contato e redes sociais</h2>
+                <form id="settingsForm">
+                    <div class="form-group">
+                        <label for="setWhatsapp">WhatsApp da academia</label>
+                        <input type="tel" id="setWhatsapp" name="whatsapp" placeholder="(35) 99999-9999">
+                        <span class="hint">Usado no botão flutuante, no formulário de contato e nos botões "Falar no WhatsApp". Sem número, eles ficam escondidos.</span>
+                    </div>
+                    <div class="form-group">
+                        <label for="setAddress">Endereço exibido no site</label>
+                        <input type="text" id="setAddress" name="address" placeholder="Rua..., nº - Bairro, Cidade - UF">
+                    </div>
+                    <div class="form-group">
+                        <label for="setMaps">Busca do mapa</label>
+                        <input type="text" id="setMaps" name="mapsQuery" placeholder="Rua Exemplo, 123, Cidade, UF">
+                        <span class="hint">O que digitar aqui é pesquisado no Google Maps. Vazio = usa o endereço.</span>
+                    </div>
+                    <div class="form-group">
+                        <label for="setInstagram">Instagram</label>
+                        <input type="url" id="setInstagram" name="instagram" placeholder="https://instagram.com/maisteam">
+                    </div>
+                    <div class="form-group">
+                        <label for="setFacebook">Facebook</label>
+                        <input type="url" id="setFacebook" name="facebook" placeholder="https://facebook.com/...">
+                    </div>
+                    <div class="form-group">
+                        <label for="setYoutube">YouTube</label>
+                        <input type="url" id="setYoutube" name="youtube" placeholder="https://youtube.com/@...">
+                        <span class="hint">Redes sem link não aparecem no rodapé.</span>
+                    </div>
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary">Salvar</button>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        <!-- ==================== CONTA ==================== -->
+        <section id="tab-account" role="tabpanel" hidden>
+            <div class="panel" style="max-width:480px">
+                <h2>Trocar senha</h2>
+                <form id="passwordForm">
+                    <input type="text" name="username" autocomplete="username" id="accUser" hidden>
+                    <div class="form-group">
+                        <label for="currentPassword">Senha atual</label>
+                        <input type="password" id="currentPassword" autocomplete="current-password" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="newPassword">Nova senha</label>
+                        <input type="password" id="newPassword" autocomplete="new-password" minlength="8" required>
+                        <span class="hint">Mínimo de 8 caracteres.</span>
+                    </div>
+                    <div class="form-group">
+                        <label for="confirmPassword">Repita a nova senha</label>
+                        <input type="password" id="confirmPassword" autocomplete="new-password" minlength="8" required>
+                    </div>
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary">Trocar senha</button>
+                    </div>
+                </form>
+            </div>
+        </section>
+    </div>
+
+    <div class="toasts" id="toasts" aria-live="polite"></div>
+
+    <script src="vendor/qrcode.js"></script>
+    <script src="js/admin.js"></script>
+</body>
+
+</html>

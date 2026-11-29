@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex">
+    <title>Login - Mais Team</title>
+    <link rel="icon" type="image/png" href="img/logo.png">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/admin.css">
+</head>
+
+<body class="login-page">
+    <div class="login-container">
+        <div class="login-logo">
+            <img src="img/logo.png" alt="" width="96" height="96">
+            <h1>Mais <span>Team</span></h1>
+            <p>Painel administrativo</p>
+        </div>
+
+        <div class="panel login-box" id="loginBox">
+            <div class="alert" id="alert" role="alert" hidden></div>
+
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="username">Usuário</label>
+                    <input type="text" id="username" autocomplete="username" required autofocus>
+                </div>
+                <div class="form-group">
+                    <label for="password">Senha</label>
+                    <input type="password" id="password" autocomplete="current-password" required>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block" id="submitBtn">Entrar</button>
+            </form>
+        </div>
+
+        <div class="back-link">
+            <a href="./">← Voltar para o site</a>
+        </div>
+    </div>
+
+    <script src="js/auth.js"></script>
+    <script>
+        (() => {
+            const alertBox = document.getElementById('alert');
+            const showAlert = (msg, type = 'error') => {
+                alertBox.textContent = msg;
+                alertBox.className = `alert ${type}`;
+                alertBox.hidden = false;
+            };
+
+            if (location.hostname.endsWith('github.io')) {
+                showAlert('Esta é uma prévia estática (GitHub Pages): o painel administrativo precisa do servidor Node para funcionar. Para ver o app, abra a Área do Aluno, que roda em modo demonstração.', 'info');
+                document.getElementById('submitBtn').disabled = true;
+                return;
+            }
+            if (Auth.get()) {
+                window.location.replace('admin.html');
+                return;
+            }
+            if (new URLSearchParams(location.search).get('motivo') === 'expirou') {
+                showAlert('Sua sessão expirou. Entre de novo.', 'info');
+            }
+
+            const form = document.getElementById('loginForm');
+            const btn = document.getElementById('submitBtn');
+            const box = document.getElementById('loginBox');
+
+            form.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                btn.disabled = true;
+                btn.textContent = 'Entrando...';
+                alertBox.hidden = true;
+
+                try {
+                    const data = await Auth.api('/api/auth/login', {
+                        method: 'POST',
+                        body: {
+                            username: document.getElementById('username').value,
+                            password: document.getElementById('password').value,
+                        },
+                    });
+                    if (data.user?.role !== 'admin') {
+                        const err = new Error('Essa conta não é de administrador. Alunos e professores entram pela Área do Aluno (/app).');
+                        throw err;
+                    }
+                    Auth.set(data);
+                    window.location.replace('admin.html');
+                } catch (err) {
+                    showAlert(err.message);
+                    box.classList.remove('shake');
+                    void box.offsetWidth;
+                    box.classList.add('shake');
+                    document.getElementById('password').select();
+                    btn.disabled = false;
+                    btn.textContent = 'Entrar';
+                }
+            });
+        })();
+    </script>
+</body>
+
+</html>
