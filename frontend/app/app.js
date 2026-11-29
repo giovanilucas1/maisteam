@@ -63,15 +63,24 @@
     // =========================================================
     // Sessão, cache offline e API
     // =========================================================
+    // ?demo = dados de exemplo no navegador. ?demo&as=aluno|professor entra direto (usado pelos
+    // celulares do site). A demonstração nunca grava no navegador, para não sobrescrever a conta real.
+    const PARAMS = new URLSearchParams(location.search);
+    const DEMO = location.hostname.endsWith('github.io') || PARAMS.has('demo');
+    const EMBED = DEMO && PARAMS.has('as');
+
     let session = null;
-    try { session = JSON.parse(localStorage.getItem(KEY)); } catch { /* ignore */ }
-    if (!session?.token) session = null;
+    if (!DEMO) {
+        try { session = JSON.parse(localStorage.getItem(KEY)); } catch { /* ignore */ }
+        if (!session?.token) session = null;
+    }
 
     let offlineCache = {};
     try { offlineCache = JSON.parse(localStorage.getItem(CACHE_KEY)) || {}; } catch { /* ignore */ }
 
     function saveSession(s) {
         session = s;
+        if (DEMO) return;
         try {
             if (s) localStorage.setItem(KEY, JSON.stringify(s));
             else { localStorage.removeItem(KEY); localStorage.removeItem(CACHE_KEY); offlineCache = {}; }
@@ -82,8 +91,6 @@
     // Modo demonstração (GitHub Pages: não há servidor, então
     // a API é simulada no navegador com dados de exemplo)
     // =========================================================
-    const DEMO = location.hostname.endsWith('github.io') || new URLSearchParams(location.search).has('demo');
-
     const demo = (() => {
         const GRID = {
             '07:00-08:00': ['muay', 'muay', 'muay', 'muay', 'muay'],
@@ -232,14 +239,21 @@
         };
     })();
 
-    function demoLogin(role, name) {
-        const user = role === 'professor'
+    function demoUser(role, name) {
+        return role === 'professor'
             ? { id: 2, username: '35977776666', role: 'professor', name: 'Kru Rafa', phone: '35977776666', modalities: 'muay,spar', belt: 'Kruang preto', bio: '' }
             : { id: 1, username: '35922223333', role: 'aluno', name: name || 'Visitante', phone: '35922223333', modalities: 'muay' };
-        saveSession({ token: 'demo', user });
+    }
+    function demoLogin(role, name) {
+        saveSession({ token: 'demo', user: demoUser(role, name) });
         if (pendingQr()) setTimeout(() => qrCheckin(pendingQr()), 300);
         toast(role === 'professor' ? 'Modo professor (demonstração) 📋' : 'Modo aluno (demonstração) 🦵');
         go('');
+    }
+    // vitrine do site: entra direto, sem aviso
+    if (EMBED) {
+        session = { token: 'demo', user: demoUser(PARAMS.get('as') === 'professor' ? 'professor' : 'aluno', 'Lucas Andrade') };
+        document.documentElement.classList.add('embed');
     }
 
     async function api(path, { method = 'GET', body, form } = {}) {
@@ -337,7 +351,7 @@
     const isIOS = () => /iphone|ipad|ipod/i.test(navigator.userAgent);
 
     function installCard() {
-        if (isStandalone()) return '';
+        if (isStandalone() || EMBED) return '';
         if (installPrompt) {
             return `<div class="install-card"><img src="icons/icon-192.png" alt=""><div><b>Instale o app</b><span>Abra direto da tela inicial, como um app.</span></div>
                     <button class="btn btn-primary btn-sm" data-install>Instalar</button></div>`;
@@ -389,7 +403,7 @@
             <div class="shell">
                 <header class="topbar">
                     <a class="brand" href="../" title="Ir para o site"><img src="icons/icon-192.png" alt=""><b>MAIS <span>TEAM</span></b></a>
-                    <span class="role-pill">${DEMO ? `Demo · ${roleName}` : roleName}</span>
+                    <span class="role-pill">${DEMO && !EMBED ? `Demo · ${roleName}` : roleName}</span>
                 </header>
                 <main id="view"></main>
             </div>
@@ -1155,14 +1169,16 @@
     window.addEventListener('offline', updateOnline);
     updateOnline();
 
-    if ('serviceWorker' in navigator) {
+    if ('serviceWorker' in navigator && !EMBED) {
         window.addEventListener('load', () => navigator.serviceWorker.register('sw.js', { scope: './' }).catch(() => {}));
     }
 
     // Atualiza os dados do usuário em segundo plano (perfil pode ter mudado pelo admin)
-    if (session) api('/api/auth/me').then((r) => saveSession({ ...session, user: r.user })).catch(() => {});
+    if (session && !DEMO) api('/api/auth/me').then((r) => saveSession({ ...session, user: r.user })).catch(() => {});
 
     render();
-    setTimeout(() => $('#splash').classList.add('out'), 350);
-    if (session && pendingQr()) qrCheckin(pendingQr());
+    setTimeout(() => $('#splash').classList.add('out'), EMBED ? 0 : 350);
+    if (session && pendingQr() && !EMBED) qrCheckin(pendingQr());
+    // vitrine do site: ?qrok mostra a tela de presença confirmada pelo QR
+    if (EMBED && PARAMS.has('qrok')) setTimeout(() => qrCheckin('DEMO'), 250);
 })();
