@@ -1,0 +1,23 @@
+{
+    "name": "Mais Team - Área do Aluno",
+    "short_name": "Mais Team",
+    "description": "Marque presença com QR code, confirme os treinos, acompanhe sua evolução e faça a chamada da turma.",
+    "lang": "pt-BR",
+    "id": "./",
+    "start_url": "./",
+    "scope": "./",
+    "display": "standalone",
+    "orientation": "portrait",
+    "background_color": "#0a0a0a",
+    "theme_color": "#0a0a0a",
+    "categories": ["sports", "health", "fitness"],
+    "icons": [
+        { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+        { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+        { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    ],
+    "shortcuts": [
+        { "name": "Próximas aulas", "url": "./#aulas", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
+        { "name": "Chamada", "url": "./#chamada", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] }
+    ]
+}
