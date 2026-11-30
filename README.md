@@ -135,3 +135,11 @@ frontend/
 | GET · POST | `/api/admin/qr-fixed` · `/api/admin/qr-fixed/regenerate` | admin (QR da recepção) |
 | CRUD | `/api/admin/classes` · `/api/admin/users?role=` | admin |
 | CRUD | `/api/sponsors` · `/api/gallery` · `PUT /api/settings` | admin |
+
+## Fotos provisórias
+
+As fotos em `frontend/img` (hero, turma-*, galeria-*) são do Unsplash (licença Unsplash, uso livre): Anastase Maragos, Ahmad Thomas, engin akyurt, Pablo Rebolledo e Allan Ferreira. Troque pelas fotos reais da academia assim que possível.
+
+## GitHub Pages
+
+A branch `gh-pages` recebe só a pasta `frontend` (`git subtree split --prefix frontend`). Sem servidor, o site usa a grade padrão e o app abre em modo demonstração.
