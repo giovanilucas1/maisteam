@@ -45,6 +45,7 @@
         if (iso === addDays(today, -1)) return 'Ontem';
         return `${WEEK[parseISO(iso).getDay()]}, ${ddmm(iso)}`;
     }
+    const greeting = () => { const h = new Date().getHours(); return h < 12 ? 'Bom dia' : h < 18 ? 'Boa tarde' : 'Boa noite'; };
     const isStaff = () => ['professor', 'admin'].includes(session?.user?.role);
 
     const ICON = {
@@ -317,7 +318,7 @@
     function confetti(fromEl) {
         if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
         const r = fromEl.getBoundingClientRect();
-        const colors = ['#E3121B', '#F5B400', '#FF4A3D', '#34d47a', '#ffffff'];
+        const colors = ['#D8282A', '#C09048', '#E4C17F', '#3FCF7E', '#ffffff'];
         for (let i = 0; i < 26; i++) {
             const p = document.createElement('i');
             p.className = 'confetti';
@@ -525,13 +526,13 @@
             const st = hist?.stats;
 
             view.innerHTML = `
-                <h1 class="hello">Fala, <span class="accent">${esc(firstName(session.user.name))}</span> 👊</h1>
+                <div class="hello"><small>${greeting()}</small><b>${esc(firstName(session.user.name))}</b></div>
                 <button class="scan-cta" data-scan>${ICON.scan}<span><b>Cheguei! Escanear QR</b><small>Aponte para o QR da aula e sua presença é marcada na hora</small></span></button>
                 ${next ? nextCard(next, today) : ''}
                 ${st ? `<div class="stat-row">
                     <div class="stat"><b>${st.total}</b><span>Treinos</span></div>
                     <div class="stat"><b>${st.month}</b><span>Este mês</span></div>
-                    <div class="stat hot"><b>${st.streak_weeks}🔥</b><span>Semanas</span></div>
+                    <div class="stat hot"><b>${st.streak_weeks}</b><span>Semanas seguidas</span></div>
                 </div>` : ''}
                 <div data-install-slot style="margin-top:1rem">${installCard()}</div>
                 <div class="section-label">Próximos 7 dias</div>
@@ -582,16 +583,16 @@
         start.setHours(h, m, 0, 0);
         const diff = Math.round((start - Date.now()) / 60000);
         if (s.started || diff <= 0) return '<span class="live-tag">Rolando agora</span>';
-        if (diff < 60) return `⏱️ Começa em ${diff} min`;
-        if (s.date === today) return `⏱️ Começa em ${Math.floor(diff / 60)}h${String(diff % 60).padStart(2, '0')}`;
-        return `📅 ${dayLabel(s.date, today) === 'Amanhã' ? 'Amanhã' : WEEK_LONG[parseISO(s.date).getDay()]} às ${s.start_time}`;
+        if (diff < 60) return `Começa em ${diff} min`;
+        if (s.date === today) return `Começa em ${Math.floor(diff / 60)}h${String(diff % 60).padStart(2, '0')}`;
+        return `${dayLabel(s.date, today) === 'Amanhã' ? 'Amanhã' : WEEK_LONG[parseISO(s.date).getDay()]} às ${s.start_time}`;
     }
 
     function nextCard(s, today) {
         const confirmed = s.my_status === 'going' || s.my_status === 'present';
         return `<div class="next-card">
             <span class="kicker">${confirmed ? 'Seu próximo treino' : 'Próxima aula'}</span>
-            <h2>${MOD_EMOJI[s.modality] || ''} ${esc(s.modality_name)}</h2>
+            <h2>${esc(s.modality_name)}</h2>
             <p>${dayLabel(s.date, today)} · ${s.start_time} – ${s.end_time}${s.professor_name ? ` · ${esc(s.professor_name)}` : ''}</p>
             <span class="countdown">${startsIn(s, today)}</span>
         </div>`;
@@ -637,7 +638,7 @@
             <div class="stat-row">
                 <div class="stat"><b>${st.total}</b><span>Treinos</span></div>
                 <div class="stat"><b>${st.month}</b><span>Este mês</span></div>
-                <div class="stat hot"><b>${st.streak_weeks}🔥</b><span>Semanas</span></div>
+                <div class="stat hot"><b>${st.streak_weeks}</b><span>Semanas seguidas</span></div>
             </div>
             ${Object.keys(st.by_modality).length ? `
             <div class="section-label">Por modalidade</div>
@@ -661,7 +662,7 @@
     const openRolls = new Set();
 
     async function viewChamada(view) {
-        view.innerHTML = `<h1 class="page-title">Cha<span class="accent">mada</span></h1><div class="skeleton"></div><div class="skeleton"></div>`;
+        view.innerHTML = `<h1 class="page-title">Chamada <span class="accent">da turma</span></h1><div class="skeleton"></div><div class="skeleton"></div>`;
         let data;
         const firstLoad = !rollDate;
         try {
@@ -687,7 +688,7 @@
 
         const draw = () => {
             view.innerHTML = `
-                <h1 class="page-title">Cha<span class="accent">mada</span></h1>
+                <h1 class="page-title">Chamada <span class="accent">da turma</span></h1>
                 <p class="page-sub">${dayLabel(rollDate, today)} · ${WEEK_LONG[parseISO(rollDate).getDay()]}, ${ddmm(rollDate)}</p>
                 <div class="date-strip" id="strip">${days.map((d) => `
                     <button class="day-pill ${d === rollDate ? 'on' : ''} ${d === today ? 'today' : ''}" data-day="${d}">
@@ -825,7 +826,7 @@
     // =========================================================
     async function viewAlunos(view) {
         view.innerHTML = `
-            <h1 class="page-title">Alu<span class="accent">nos</span></h1>
+            <h1 class="page-title">Alunos <span class="accent">da academia</span></h1>
             <p class="page-sub" id="count">&nbsp;</p>
             <div class="search">${ICON.search}<input class="input" id="q" placeholder="Buscar por nome ou celular" autocomplete="off"></div>
             <div id="list"><div class="skeleton"></div><div class="skeleton"></div></div>`;
@@ -1097,7 +1098,7 @@
         const { el, close } = overlay(`
             <div class="qr-screen mod-${s.modality}">
                 <div class="qr-top">
-                    <div><span class="kicker">QR de presença</span><h2>${MOD_EMOJI[s.modality] || ''} ${esc(s.modality_name)}</h2>
+                    <div><span class="kicker">QR de presença</span><h2>${esc(s.modality_name)}</h2>
                         <p>${s.start_time} – ${s.end_time}${s.professor_name ? ` · ${esc(s.professor_name)}` : ''}</p></div>
                     <button class="icon-btn" data-close aria-label="Fechar">✕</button>
                 </div>
