@@ -18,11 +18,29 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Kanit:wght@500;600;700;800;900&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="css/mais.css?v=5">
+    <link rel="stylesheet" href="css/mais.css?v=6">
 </head>
 
 <body>
     <a href="#conteudo" class="skip">Pular para o conteúdo</a>
+
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+        <symbol id="yantra" viewBox="0 0 200 300">
+            <g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="100" cy="150" r="94" style="stroke-dasharray:1;stroke-dashoffset:var(--draw,0)" pathLength="1"/>
+                <circle cx="100" cy="150" r="82" style="stroke-dasharray:1;stroke-dashoffset:var(--draw,0)" pathLength="1" opacity=".5"/>
+                <path style="stroke-dasharray:1;stroke-dashoffset:var(--draw,0)" pathLength="1" d="M100 270c-12 0-12-16 0-16c18 0 18 26 0 26c-26 0-26-38 0-38c32 0 32 50 0 50"/>
+                <path style="stroke-dasharray:1;stroke-dashoffset:var(--draw,0)" pathLength="1" d="M100 232L82 218L118 204L82 190L118 176L100 164V64"/>
+                <path style="stroke-dasharray:1;stroke-dashoffset:var(--draw,0)" pathLength="1" d="M52 150L100 102L148 150L100 198Z"/>
+                <path style="stroke-dasharray:1;stroke-dashoffset:var(--draw,0)" pathLength="1" d="M64 150L100 114L136 150L100 186Z" opacity=".6"/>
+                <path style="stroke-dasharray:1;stroke-dashoffset:var(--draw,0)" pathLength="1" d="M38 108Q100 52 162 108"/>
+                <path style="stroke-dasharray:1;stroke-dashoffset:var(--draw,0)" pathLength="1" d="M26 150H52M148 150H174M100 56V40"/>
+                <path style="stroke-dasharray:1;stroke-dashoffset:var(--draw,0)" pathLength="1" d="M70 240Q100 296 130 240" opacity=".6"/>
+            </g>
+            <g fill="currentColor"><circle cx="100" cy="34" r="3.4"/><circle cx="100" cy="23" r="2.4"/><circle cx="100" cy="14" r="1.6"/>
+                <circle cx="26" cy="150" r="2.4"/><circle cx="174" cy="150" r="2.4"/></g>
+        </symbol>
+    </defs></svg>
 
     <!-- ==================== CABEÇALHO ==================== -->
     <header class="header" id="header">
@@ -31,7 +49,13 @@
                 <img src="img/logo.png" alt="" width="46" height="46">
                 <span>Mais Team</span>
             </a>
+            <div class="fight-clock" id="fightClock" aria-hidden="true">
+                <span class="fc-round" id="fcRound">Wai Kru</span>
+                <span class="fc-time" id="fcTime">3:00</span>
+                <span class="fc-bar"><i id="fcBar"></i></span>
+            </div>
             <nav class="nav" id="nav" aria-label="Menu principal">
+                <a href="#armas">8 armas</a>
                 <a href="#turmas">Turmas</a>
                 <a href="#agenda">Agenda</a>
                 <a href="#app">Presença QR</a>
@@ -49,48 +73,96 @@
     </header>
 
     <main id="conteudo">
-        <!-- ==================== HERO ==================== -->
-        <section class="hero" id="topo">
-            <div class="hero-text">
-                <div class="hero-text-in">
-                    <img class="hero-logo" src="img/logo.png" alt="Logo Mais Team" width="128" height="128">
-                    <p class="kicker">Academia de Muay Thai</p>
-                    <h1>Oito armas.<em>Um só time.</em></h1>
-                    <p class="lead">Punhos, cotovelos, joelhos e canelas. Muay Thai de verdade para adultos, crianças e mulheres,
-                        com professores que treinam junto com você.</p>
+        <!-- ==================== HERO (pôster de luta) ==================== -->
+        <section class="hero" id="topo" data-round="0">
+            <div class="hero-bg" aria-hidden="true"><img src="img/hero.webp" alt="" width="950" height="1180"></div>
+            <div class="hero-thai" id="heroThai" aria-hidden="true" lang="th">มวยไทย</div>
+            <svg class="yantra hero-yantra" viewBox="0 0 200 300" aria-hidden="true"><use href="#yantra"/></svg>
+
+            <div class="wrap hero-in">
+                <div class="hero-copy">
+                    <p class="kicker"><span class="kicker-tag">Wai Kru</span> Academia de Muay Thai</p>
+                    <h1 class="hero-title"><span class="ht-1">Mais</span><span class="ht-2">Team</span></h1>
+                    <p class="hero-tag">Oito armas. Um só time.</p>
+                    <p class="lead">Punhos, cotovelos, joelhos e canelas. Muay Thai tradicional para adultos, crianças e mulheres,
+                        com professores que entram no ringue junto com você.</p>
                     <div class="actions">
                         <a href="#contato" class="btn btn-red" data-wa="Olá! Quero agendar minha aula experimental na Mais Team.">Agendar aula experimental</a>
-                        <a href="#agenda" class="btn btn-ghost">Ver agenda</a>
+                        <a href="#armas" class="btn btn-ghost">Começar a luta ↓</a>
                     </div>
-                    <p class="hero-meta"><span>Adulto</span><i>✦</i><span>Kids</span><i>✦</i><span>Feminino</span><i>✦</i><span>1ª aula grátis</span></p>
                 </div>
+
+                <aside class="poster-card" aria-label="Próxima aula">
+                    <img src="img/logo.png" alt="" width="96" height="96">
+                    <div class="poster-vs">
+                        <span>Mais Team</span><i>vs</i><span>Você de ontem</span>
+                    </div>
+                    <div class="ticket" id="heroNext" aria-live="polite">
+                        <span class="ticket-label">Próxima aula</span>
+                        <b>Carregando…</b>
+                        <small>&nbsp;</small>
+                    </div>
+                    <p class="poster-foot">1ª aula grátis · sem compromisso</p>
+                </aside>
             </div>
-            <div class="hero-photo">
-                <div class="frame"><img src="img/hero.webp" alt="Sparring de Muay Thai numa academia tradicional" width="900" height="1100"></div>
-                <div class="ticket" id="heroNext" aria-live="polite">
-                    <span class="ticket-label">Próxima aula</span>
-                    <b>Carregando…</b>
-                    <small>&nbsp;</small>
+
+            <a href="#armas" class="bell-cue" aria-label="Ir para o round 1">
+                <span class="bell" aria-hidden="true"></span>
+                <span>Role para o <b>Round 1</b></span>
+            </a>
+        </section>
+
+        <!-- ==================== WAI KRU (manifesto) ==================== -->
+        <section class="waikru" data-round="0">
+            <div class="wrap waikru-in">
+                <svg class="yantra waikru-yantra reveal" viewBox="0 0 200 300" aria-hidden="true"><use href="#yantra"/></svg>
+                <div class="waikru-copy">
+                    <p class="kicker">Wai Kru · ไหว้ครู</p>
+                    <p class="waikru-lead reveal">Toda luta de Muay Thai começa com o Wai Kru: o ritual de respeito ao professor,
+                        à academia e ao adversário.</p>
+                    <p class="manifesto-text reveal">Na Mais Team, cada treino é um round contra a sua versão de ontem.
+                        <mark>Respeito</mark> no ringue, <mark>disciplina</mark> fora dele e um time que puxa você pra cima
+                        até o <mark>último round</mark>.</p>
+                    <p class="pillars reveal"><span>Respeito</span><span>Disciplina</span><span>Técnica</span><span>Coragem</span></p>
                 </div>
             </div>
         </section>
 
-        <!-- ==================== MANIFESTO ==================== -->
-        <section class="manifesto">
+        <!-- ==================== ROUND 1 · AS 8 ARMAS ==================== -->
+        <section class="section armas" id="armas" data-round="1">
             <div class="wrap">
-                <p class="ornament" aria-hidden="true"><span></span>✦<span></span></p>
-                <p class="manifesto-text reveal">Na Mais Team, cada treino é um round contra a sua versão de ontem.
-                    <mark>Respeito</mark> no ringue, <mark>disciplina</mark> fora dele e um time que puxa você
-                    pra cima até o <mark>último round</mark>.</p>
-                <p class="pillars reveal"><span>Respeito</span><span>Disciplina</span><span>Técnica</span><span>Coragem</span><span>Humildade</span></p>
+                <header class="head reveal">
+                    <p class="kicker"><span class="round-tag">Round 1</span> A arte das oito armas</p>
+                    <h2>Seu corpo <em>é o arsenal</em></h2>
+                    <p class="sub">Toque em uma arma para ver o nome tailandês e as técnicas que você vai aprender.</p>
+                </header>
+
+                <div class="wheel reveal" id="wheel">
+                    <svg class="wheel-lines" viewBox="0 0 400 400" aria-hidden="true">
+                        <circle cx="200" cy="200" r="186" />
+                        <circle cx="200" cy="200" r="150" class="dash" />
+                        <polygon points="200,30 320,80 370,200 320,320 200,370 80,320 30,200 80,80" />
+                        <line x1="200" y1="30" x2="200" y2="370" /><line x1="30" y1="200" x2="370" y2="200" />
+                        <line x1="80" y1="80" x2="320" y2="320" /><line x1="320" y1="80" x2="80" y2="320" />
+                    </svg>
+                    <div class="wheel-center" id="wheelCenter" aria-live="polite"></div>
+                    <button class="weapon" style="--a: 337.5deg" data-w="mat"><b lang="th">หมัด</b><span>Punho E</span></button>
+                    <button class="weapon" style="--a: 22.5deg" data-w="mat"><b lang="th">หมัด</b><span>Punho D</span></button>
+                    <button class="weapon" style="--a: 67.5deg" data-w="sok"><b lang="th">ศอก</b><span>Cotovelo D</span></button>
+                    <button class="weapon" style="--a: 112.5deg" data-w="khao"><b lang="th">เข่า</b><span>Joelho D</span></button>
+                    <button class="weapon" style="--a: 157.5deg" data-w="te"><b lang="th">เตะ</b><span>Canela D</span></button>
+                    <button class="weapon" style="--a: 202.5deg" data-w="te"><b lang="th">เตะ</b><span>Canela E</span></button>
+                    <button class="weapon" style="--a: 247.5deg" data-w="khao"><b lang="th">เข่า</b><span>Joelho E</span></button>
+                    <button class="weapon" style="--a: 292.5deg" data-w="sok"><b lang="th">ศอก</b><span>Cotovelo E</span></button>
+                </div>
             </div>
         </section>
 
         <!-- ==================== TURMAS (vitrine) ==================== -->
-        <section class="section" id="turmas">
+        <section class="section" id="turmas" data-round="2">
             <div class="wrap">
                 <header class="head reveal">
-                    <p class="kicker">Turmas</p>
+                    <p class="kicker"><span class="round-tag">Round 2</span> Turmas</p>
                     <h2>Escolha seu <em>caminho</em></h2>
                 </header>
 
@@ -122,10 +194,10 @@
         </section>
 
         <!-- ==================== AGENDA ==================== -->
-        <section class="section agenda" id="agenda">
+        <section class="section agenda" id="agenda" data-round="3">
             <div class="wrap">
                 <header class="head reveal">
-                    <p class="kicker">Agenda da semana</p>
+                    <p class="kicker"><span class="round-tag">Round 3</span> Agenda da semana</p>
                     <h2>Seu horário <em>está aqui</em></h2>
                     <p class="sub" id="live">Carregando agenda…</p>
                 </header>
@@ -145,11 +217,11 @@
         </section>
 
         <!-- ==================== PRESENÇA QR ==================== -->
-        <section class="section app" id="app">
+        <section class="section app" id="app" data-round="4">
             <div class="wrap">
                 <div class="app-head">
                     <div class="app-copy reveal">
-                        <p class="kicker">App do aluno</p>
+                        <p class="kicker"><span class="round-tag">Round 4</span> App do aluno</p>
                         <h2>A academia <em>no seu bolso</em></h2>
                         <p class="lead">Chegou no treino? Abra o app, escaneie o QR da aula e pronto: presença marcada na hora.
                             Sem lista de papel, sem fila. Funciona em Android e iPhone, sem baixar nada da loja.</p>
@@ -202,7 +274,7 @@
         </section>
 
         <!-- ==================== EQUIPE ==================== -->
-        <section class="section team" id="equipe" hidden>
+        <section class="section team" id="equipe" data-round="4" hidden>
             <div class="wrap">
                 <header class="head reveal">
                     <p class="kicker">Equipe</p>
@@ -213,7 +285,7 @@
         </section>
 
         <!-- ==================== GALERIA ==================== -->
-        <section class="section gallery-sec" id="galeria">
+        <section class="section gallery-sec" id="galeria" data-round="4">
             <div class="wrap">
                 <header class="head head-row reveal">
                     <div>
@@ -231,10 +303,10 @@
         </section>
 
         <!-- ==================== PATROCÍNIO ==================== -->
-        <section class="section sponsor-sec" id="patrocinio">
+        <section class="section sponsor-sec" id="patrocinio" data-round="5">
             <div class="wrap">
                 <header class="head reveal">
-                    <p class="kicker">Patrocínio</p>
+                    <p class="kicker"><span class="round-tag">Round 5</span> Patrocínio</p>
                     <h2>Quem fortalece <em>o time</em></h2>
                 </header>
 
@@ -263,7 +335,7 @@
         </section>
 
         <!-- ==================== DEPOIMENTOS ==================== -->
-        <section class="section voices">
+        <section class="section voices" data-round="5">
             <div class="wrap">
                 <div class="voice-box reveal">
                     <p class="kicker">Quem treina</p>
@@ -285,7 +357,7 @@
         </section>
 
         <!-- ==================== FAQ ==================== -->
-        <section class="section faq" id="faq">
+        <section class="section faq" id="faq" data-round="5">
             <div class="wrap faq-grid">
                 <header class="head left reveal">
                     <p class="kicker">Dúvidas</p>
@@ -309,7 +381,7 @@
         </section>
 
         <!-- ==================== CONTATO ==================== -->
-        <section class="contact" id="contato">
+        <section class="contact" id="contato" data-round="5">
             <div class="contact-map">
                 <iframe id="map" title="Mapa: localização da Mais Team" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
                     src="https://www.google.com/maps?q=Brasil&output=embed"></iframe>
@@ -321,8 +393,8 @@
                 </div>
             </div>
             <div class="contact-form">
-                <p class="kicker">Contato</p>
-                <h2>Bora pro <em>primeiro treino?</em></h2>
+                <p class="kicker"><span class="round-tag">Decisão</span> Contato</p>
+                <h2>Sua vitória <em>começa aqui</em></h2>
                 <p class="sub">Preencha e o WhatsApp abre com a mensagem pronta.</p>
                 <form class="form" id="waForm" novalidate>
                     <div class="row2">
@@ -382,7 +454,7 @@
     </a>
 
     <script src="vendor/qrcode.js" defer></script>
-    <script src="js/mais.js?v=5" defer></script>
+    <script src="js/mais.js?v=6" defer></script>
 </body>
 
 </html>

@@ -71,6 +71,79 @@
     observeReveal();
     $('#year').textContent = new Date().getFullYear();
 
+    // ==================== abertura: Sak Yant se desenha + parallax ====================
+    requestAnimationFrame(() => setTimeout(() => document.documentElement.classList.add('loaded'), 200));
+    const heroThai = $('#heroThai');
+    if (heroThai && !reduced) {
+        window.addEventListener('scroll', () => {
+            const y = window.scrollY;
+            if (y < 1200) heroThai.style.transform = `translate(calc(-50% + ${y * -0.25}px), calc(-50% + ${y * 0.15}px))`;
+        }, { passive: true });
+    }
+
+    // ==================== cronômetro de luta: cada seção é um round ====================
+    const clock = $('#fightClock');
+    if (clock) {
+        const rounded = $$('[data-round]');
+        let lastRound = null;
+        const tickClock = () => {
+            const mid = window.scrollY + window.innerHeight * 0.45;
+            const current = rounded.find((el) => {
+                const top = el.offsetTop;
+                return mid >= top && mid < top + el.offsetHeight;
+            }) || rounded[rounded.length - 1];
+            const round = Number(current.dataset.round);
+            const same = rounded.filter((el) => Number(el.dataset.round) === round && !el.hidden);
+            const start = same[0].offsetTop;
+            const end = same[same.length - 1].offsetTop + same[same.length - 1].offsetHeight;
+            const prog = Math.min(1, Math.max(0, (mid - start) / Math.max(1, end - start)));
+            const secs = Math.round(180 * (1 - prog));
+            $('#fcRound').textContent = round === 0 ? 'Wai Kru' : `Round ${round}`;
+            $('#fcTime').textContent = `${Math.floor(secs / 60)}:${String(secs % 60).padStart(2, '0')}`;
+            $('#fcBar').style.transform = `scaleX(${1 - prog})`;
+            if (lastRound !== null && round !== lastRound && !reduced) {
+                clock.classList.remove('ding');
+                void clock.offsetWidth;
+                clock.classList.add('ding');
+                setTimeout(() => clock.classList.remove('ding'), 900);
+            }
+            lastRound = round;
+        };
+        let raf = 0;
+        window.addEventListener('scroll', () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(tickClock); }, { passive: true });
+        window.addEventListener('resize', tickClock);
+        tickClock();
+    }
+
+    // ==================== round 1: as 8 armas ====================
+    const WEAPONS = {
+        mat: { thai: 'หมัด', roman: 'Mat', name: 'Socos', desc: 'Os punhos abrem espaço e preparam os golpes mais pesados.', tech: ['Mat Trong · direto', 'Mat Wiang San · gancho', 'Mat Ngat · uppercut', 'Mat Wiang Klap · giratório'] },
+        sok: { thai: 'ศอก', roman: 'Sok', name: 'Cotoveladas', desc: 'A arma mais cortante do Muay Thai, decisiva na curta distância.', tech: ['Sok Tad · horizontal', 'Sok Ti · descendente', 'Sok Ngat · ascendente', 'Sok Klap · giratória'] },
+        khao: { thai: 'เข่า', roman: 'Khao', name: 'Joelhadas', desc: 'Dominam o clinch, quando a luta fica corpo a corpo.', tech: ['Khao Trong · reta', 'Khao Chiang · diagonal', 'Khao Loi · voadora'] },
+        te: { thai: 'เตะ', roman: 'Te', name: 'Chutes de canela', desc: 'O chute circular com a canela é a marca registrada do Muay Thai.', tech: ['Te Tad · circular', 'Te Kha · na coxa', 'Teep · frontal'] },
+    };
+    const wheel = $('#wheel');
+    if (wheel) {
+        const order = ['mat', 'sok', 'khao', 'te'];
+        let wIdx = 0;
+        let wTimer = null;
+        const showWeapon = (key) => {
+            const w = WEAPONS[key];
+            const center = $('#wheelCenter');
+            center.classList.remove('swap');
+            void center.offsetWidth;
+            center.classList.add('swap');
+            center.innerHTML = `<span class="wc-thai" lang="th">${w.thai}</span><span class="wc-roman">${w.roman}</span>
+                <span class="wc-name">${w.name} <small>×2</small></span><span class="wc-desc">${w.desc}</span>
+                <span class="wc-tech">${w.tech.map((t) => `<span>${esc(t)}</span>`).join('')}</span>`;
+            $$('.weapon', wheel).forEach((b) => b.classList.toggle('on', b.dataset.w === key));
+            wIdx = order.indexOf(key);
+        };
+        $$('.weapon', wheel).forEach((b) => b.addEventListener('click', () => { clearInterval(wTimer); showWeapon(b.dataset.w); }));
+        showWeapon('te');
+        if (!reduced) wTimer = setInterval(() => showWeapon(order[(wIdx + 1) % order.length]), 4200);
+    }
+
     // ==================== configurações ====================
     let settings = {};
     const waUrl = (text) => (settings.whatsapp ? `https://wa.me/55${settings.whatsapp}?text=${encodeURIComponent(text)}` : null);
