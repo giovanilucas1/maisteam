@@ -76,6 +76,21 @@ O aluno chega na academia, escaneia um QR e a presença entra na hora (sem o pro
 - Na Chamada, quem marcou pelo QR aparece como **Presente · via QR 📷**. O professor continua podendo corrigir.
 - Leitores: `BarcodeDetector` nativo quando existe (Android/Chrome) e `frontend/vendor/jsQR.js` como reserva (iPhone). O QR é desenhado por `frontend/vendor/qrcode.js`.
 
+### Estúdio do professor (aba **Site** do app)
+
+Professores e admin, pelo celular:
+
+- **Postar foto no site**: câmera ou galeria + legenda. A foto é reduzida no celular (máx. 1600 px) e aparece na galeria do site na hora, com o nome do professor e o selo **Novo** por 3 dias. Dá para ocultar ou apagar (só quem postou ou o admin).
+- **Fotos do site**: troca a capa e as fotos das turmas Muay Thai, Kids e Feminino; ↺ volta para a foto padrão.
+- **Grade de treinos**: cria, edita (turma, dia, horário, professor, vagas, ativa) e apaga aulas. A agenda do site e o app mudam na hora.
+
+| Método | Rota | Acesso |
+|---|---|---|
+| POST · PUT · DELETE | `/api/posts` · `/api/posts/:id` | professor/admin (`image` + `caption`) |
+| GET | `/api/staff/gallery` · `/api/staff/professors` | professor/admin |
+| POST · DELETE | `/api/site/images/:slot` (hero, muay, kids, fem) | professor/admin |
+| CRUD | `/api/admin/classes` | professor/admin |
+
 ## Configuração (`backend/.env`)
 
 Copie `backend/.env.example` para `backend/.env`. Tudo é opcional:

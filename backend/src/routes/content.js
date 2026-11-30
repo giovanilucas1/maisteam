@@ -2,16 +2,19 @@
 // Conteúdo do site: configurações de contato, patrocinadores e galeria.
 
 const {
-    db, HttpError, toBool, toInt, clean, isHttpUrl, youtubeId, removeUpload, upload, adminOnly, SETTING_KEYS,
+    db, HttpError, toBool, toInt, clean, isHttpUrl, youtubeId, removeUpload, upload, adminOnly, staffOnly, SETTING_KEYS, IMAGE_SLOTS,
 } = require('../core');
 
 module.exports = (app) => {
     // ==================== CONFIGURAÇÕES ====================
     function readSettings() {
         const out = {};
+        const images = Object.fromEntries(IMAGE_SLOTS.map((s) => [s, '']));
         for (const row of db.prepare('SELECT key, value FROM settings').all()) {
             if (SETTING_KEYS.includes(row.key)) out[row.key] = row.value || '';
+            if (row.key.startsWith('img_') && IMAGE_SLOTS.includes(row.key.slice(4))) images[row.key.slice(4)] = row.value || '';
         }
+        out.images = images;
         return out;
     }
 
@@ -38,6 +41,29 @@ module.exports = (app) => {
         const stmt = db.prepare('INSERT INTO settings (key, value) VALUES (?, ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value');
         for (const [key, value] of Object.entries(updates)) stmt.run(key, value);
         res.json(readSettings());
+    });
+
+    // ==================== FOTOS DO SITE (professor/admin) ====================
+    const slotOf = (raw) => {
+        if (!IMAGE_SLOTS.includes(raw)) throw new HttpError(404, 'Foto do site não encontrada');
+        return `img_${raw}`;
+    };
+    const setSetting = db.prepare('INSERT INTO settings (key, value) VALUES (?, ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value');
+    const getSetting = (key) => db.prepare('SELECT value FROM settings WHERE key = ?').get(key)?.value || '';
+
+    app.post('/api/site/images/:slot', staffOnly, upload.single('image'), (req, res) => {
+        const key = slotOf(req.params.slot);
+        if (!req.file) throw new HttpError(400, 'Escolha uma foto');
+        const old = getSetting(key);
+        setSetting.run(key, `/uploads/${req.file.filename}`);
+        removeUpload(old);
+        res.json(readSettings().images);
+    });
+    app.delete('/api/site/images/:slot', staffOnly, (req, res) => {
+        const key = slotOf(req.params.slot);
+        removeUpload(getSetting(key));
+        setSetting.run(key, '');
+        res.json(readSettings().images);
     });
 
     // ==================== PATROCINADORES ====================
@@ -102,8 +128,45 @@ module.exports = (app) => {
     // ==================== GALERIA ====================
     const findGallery = (id) => db.prepare('SELECT * FROM gallery WHERE id = ?').get(toInt(id, -1));
 
+    const GALLERY_PUBLIC = `SELECT g.id, g.type, g.title, g.description, g.url, g.created_at, u.name AS author
+                            FROM gallery g LEFT JOIN users u ON u.id = g.posted_by`;
     app.get('/api/gallery', (req, res) => {
-        res.json(db.prepare('SELECT id, type, title, description, url FROM gallery WHERE active = 1 ORDER BY order_num, id DESC').all());
+        res.json(db.prepare(`${GALLERY_PUBLIC} WHERE g.active = 1 ORDER BY g.order_num, g.id DESC LIMIT 60`).all());
+    });
+
+    // ----- postagens do professor pelo app (foto + legenda) -----
+    app.get('/api/staff/gallery', staffOnly, (req, res) => {
+        res.json(db.prepare(`SELECT g.id, g.type, g.title, g.description, g.url, g.active, g.created_at, g.posted_by, u.name AS author
+                             FROM gallery g LEFT JOIN users u ON u.id = g.posted_by ORDER BY g.id DESC LIMIT 60`).all());
+    });
+    app.post('/api/posts', staffOnly, upload.single('image'), (req, res) => {
+        if (!req.file) throw new HttpError(400, 'Escolha uma foto');
+        const caption = clean(req.body?.caption) || '';
+        if (caption.length > 300) throw new HttpError(400, 'Legenda muito longa (máximo 300 caracteres)');
+        const title = caption ? caption.split('\n')[0].slice(0, 80) : 'Treino na Mais Team';
+        const r = db.prepare(`INSERT INTO gallery (type, title, description, url, active, order_num, posted_by) VALUES ('image', ?, ?, ?, 1, 0, ?)`)
+            .run(title, caption || null, `/uploads/${req.file.filename}`, req.user.id);
+        res.status(201).json(findGallery(r.lastInsertRowid));
+    });
+    const ownPost = (req) => {
+        const item = findGallery(req.params.id);
+        if (!item) throw new HttpError(404, 'Postagem não encontrada');
+        if (req.user.role !== 'admin' && item.posted_by !== req.user.id) throw new HttpError(403, 'Só quem postou (ou o admin) pode mexer nessa foto');
+        return item;
+    };
+    app.put('/api/posts/:id', staffOnly, (req, res) => {
+        const item = ownPost(req);
+        const caption = req.body?.caption !== undefined ? clean(req.body.caption) : item.description;
+        const title = caption ? String(caption).split('\n')[0].slice(0, 80) : item.title;
+        db.prepare('UPDATE gallery SET title = ?, description = ?, active = ?, updated_at = CURRENT_TIMESTAMP WHERE id = ?')
+            .run(title, caption || null, toBool(req.body?.active, item.active), item.id);
+        res.json(findGallery(item.id));
+    });
+    app.delete('/api/posts/:id', staffOnly, (req, res) => {
+        const item = ownPost(req);
+        db.prepare('DELETE FROM gallery WHERE id = ?').run(item.id);
+        removeUpload(item.url);
+        res.json({ message: 'Postagem apagada' });
     });
 
     app.get('/api/gallery/admin', adminOnly, (req, res) => {

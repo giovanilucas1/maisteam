@@ -389,6 +389,46 @@ body.no-scroll { overflow: hidden; }
 #qrNames span.new { animation: pop 0.5s var(--ease); background: rgba(63, 207, 126, 0.18); }
 .roll-actions .btn svg { width: 16px; height: 16px; }
 
+/* ---------- aba Site (professor) ---------- */
+.post-cta { width: 100%; display: flex; align-items: center; gap: 1rem; padding: 1.1rem; border-radius: var(--radius); border: 1px solid var(--border-2); background: var(--fire); text-align: left; cursor: pointer; box-shadow: 0 18px 36px -18px rgba(216, 40, 42, 0.9); }
+.post-cta:active { transform: scale(0.98); }
+.post-cam { width: 52px; height: 52px; flex: none; border-radius: 50%; display: grid; place-items: center; background: rgba(0, 0, 0, 0.3); box-shadow: inset 0 0 0 1px rgba(228, 193, 127, 0.5); }
+.post-cam svg { width: 26px; height: 26px; }
+.post-cta b { display: block; font-family: var(--display); font-weight: 700; font-size: 1.25rem; text-transform: uppercase; }
+.post-cta small { color: rgba(255, 255, 255, 0.82); font-size: 0.82rem; }
+.post-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; }
+.post { position: relative; margin: 0; border-radius: var(--radius); overflow: hidden; background: var(--card); border: 1px solid var(--border); }
+.post img { width: 100%; aspect-ratio: 1; object-fit: cover; }
+.post.off img { opacity: 0.35; filter: grayscale(1); }
+.post figcaption { padding: 0.5rem 0.6rem 0.6rem; }
+.post figcaption span { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-size: 0.8rem; font-weight: 600; }
+.post figcaption small { font-size: 0.68rem; color: var(--muted); }
+.post-actions { position: absolute; top: 6px; right: 6px; display: flex; gap: 4px; }
+.post-actions .icon-btn { width: 32px; height: 32px; background: rgba(0, 0, 0, 0.6); border-color: rgba(255, 255, 255, 0.15); color: #fff; }
+.post-actions .icon-btn svg { width: 16px; height: 16px; }
+.post-actions .icon-btn.danger { color: #ff9a9d; }
+.post-preview { width: 100%; max-height: 46vh; object-fit: cover; border-radius: var(--radius); margin-bottom: 1rem; border: 1px solid var(--border-2); }
+.slot-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; }
+.slot { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 0.5rem 0.5rem 0.6rem; }
+.slot-img { position: relative; border-radius: 5px; overflow: hidden; }
+.slot-img img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.slot-img .badge { position: absolute; left: 6px; top: 6px; background: rgba(0, 0, 0, 0.7); }
+.slot b { display: block; font-family: var(--display); font-weight: 600; font-size: 0.92rem; text-transform: uppercase; margin: 0.45rem 0 0.4rem; }
+.slot-actions { display: flex; gap: 0.35rem; }
+.slot-actions .btn:first-child { flex: 1; }
+.grade-day { margin-bottom: 0.9rem; }
+.grade-day > span { display: block; font-family: var(--serif); font-size: 0.66rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); margin-bottom: 0.35rem; }
+.grade-row { width: 100%; display: flex; align-items: center; gap: 0.9rem; padding: 0.75rem 0.9rem; margin-bottom: 0.4rem; border-radius: var(--radius); background: var(--card); border: 1px solid var(--border); border-left: 3px solid var(--mod, var(--primary)); text-align: left; cursor: pointer; }
+.grade-row.off { opacity: 0.5; }
+.grade-row time { font-family: var(--display); font-weight: 700; font-size: 1.1rem; color: var(--gold-hi); line-height: 1.05; min-width: 52px; }
+.grade-row time small { display: block; font-family: var(--font); font-size: 0.7rem; color: var(--muted); font-weight: 600; }
+.grade-row span { flex: 1; min-width: 0; }
+.grade-row b { display: block; font-family: var(--display); font-weight: 600; text-transform: uppercase; }
+.grade-row span small { font-size: 0.76rem; color: var(--muted); }
+.grade-row > svg { width: 18px; height: 18px; color: var(--gold); flex: none; }
+.row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0.7rem; }
+select.input { appearance: none; background-image: linear-gradient(45deg, transparent 50%, var(--gold) 50%), linear-gradient(135deg, var(--gold) 50%, transparent 50%); background-position: calc(100% - 18px) 50%, calc(100% - 13px) 50%; background-size: 5px 5px; background-repeat: no-repeat; }
+
 /* ---------- vitrine do site (app dentro do celular desenhado) ---------- */
 html.embed { scrollbar-width: none; }
 html.embed::-webkit-scrollbar { display: none; }

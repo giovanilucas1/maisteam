@@ -124,6 +124,15 @@ db.exec(`
     add('active INTEGER DEFAULT 1');
 }
 
+// Migração: quem postou a foto na galeria (professor pelo app)
+{
+    const cols = db.prepare('PRAGMA table_info(gallery)').all().map((c) => c.name);
+    if (!cols.includes('posted_by')) db.exec('ALTER TABLE gallery ADD COLUMN posted_by INTEGER REFERENCES users(id) ON DELETE SET NULL');
+}
+
+// Fotos do site que o professor troca pelo app (vazio = foto padrão do site)
+const IMAGE_SLOTS = ['hero', 'muay', 'kids', 'fem'];
+
 // Migração: de onde veio a presença ('qr' = o próprio aluno escaneou o QR da aula)
 {
     const cols = db.prepare('PRAGMA table_info(checkins)').all().map((c) => c.name);
@@ -286,7 +295,7 @@ function rateLimiter(max, windowMs) {
 }
 
 module.exports = {
-    QR_KEY, PORT, TZ, DATA_DIR, UPLOADS_DIR, FRONTEND_DIR, MODALITIES, ROLES, SETTING_KEYS,
+    QR_KEY, IMAGE_SLOTS, PORT, TZ, DATA_DIR, UPLOADS_DIR, FRONTEND_DIR, MODALITIES, ROLES, SETTING_KEYS,
     db, bcrypt, HttpError, toBool, toInt, clean, isHttpUrl, youtubeId, normalizePhone, parseModalities,
     HHMM, toMinutes, now, isISODate, addDays, weekdayOf, removeUpload, upload,
     PUBLIC_USER_FIELDS, findUser, signToken, protect, requireRole, adminOnly, staffOnly, rateLimiter,

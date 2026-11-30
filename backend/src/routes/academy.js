@@ -3,7 +3,7 @@
 
 const {
     db, bcrypt, HttpError, MODALITIES, toBool, toInt, clean, normalizePhone, parseModalities, HHMM, toMinutes,
-    removeUpload, upload, PUBLIC_USER_FIELDS, findUser, adminOnly,
+    removeUpload, upload, PUBLIC_USER_FIELDS, findUser, adminOnly, staffOnly,
 } = require('../core');
 
 const CLASS_SELECT = `
@@ -28,7 +28,12 @@ module.exports = (app) => {
     });
 
     // ==================== AULAS (admin) ====================
-    app.get('/api/admin/classes', adminOnly, (req, res) => {
+    // professores e admin montam a grade (pelo app ou pelo painel)
+    app.get('/api/staff/professors', staffOnly, (req, res) => {
+        res.json(db.prepare(`SELECT id, name FROM users WHERE role IN ('professor', 'admin') AND active = 1 ORDER BY name COLLATE NOCASE`).all());
+    });
+
+    app.get('/api/admin/classes', staffOnly, (req, res) => {
         res.json(db.prepare(`${CLASS_SELECT} ORDER BY c.weekday, c.start_time`).all());
     });
 
@@ -58,7 +63,7 @@ module.exports = (app) => {
         return { modality, weekday, start, end, professorId, capacity, active: toBool(b.active, current.active ?? 1) };
     }
 
-    app.post('/api/admin/classes', adminOnly, (req, res) => {
+    app.post('/api/admin/classes', staffOnly, (req, res) => {
         const f = classFields(req.body || {});
         const r = db.prepare(`INSERT INTO classes (modality, weekday, start_time, end_time, professor_id, capacity, active)
                               VALUES (?, ?, ?, ?, ?, ?, ?)`)
@@ -66,7 +71,7 @@ module.exports = (app) => {
         res.status(201).json(findClass(r.lastInsertRowid));
     });
 
-    app.put('/api/admin/classes/:id', adminOnly, (req, res) => {
+    app.put('/api/admin/classes/:id', staffOnly, (req, res) => {
         const current = findClass(req.params.id);
         if (!current) throw new HttpError(404, 'Aula não encontrada');
         const f = classFields(req.body || {}, current);
@@ -76,7 +81,7 @@ module.exports = (app) => {
         res.json(findClass(current.id));
     });
 
-    app.delete('/api/admin/classes/:id', adminOnly, (req, res) => {
+    app.delete('/api/admin/classes/:id', staffOnly, (req, res) => {
         const current = findClass(req.params.id);
         if (!current) throw new HttpError(404, 'Aula não encontrada');
         db.prepare('DELETE FROM classes WHERE id = ?').run(current.id); // check-ins saem junto (CASCADE)

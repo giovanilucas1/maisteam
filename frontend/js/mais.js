@@ -156,6 +156,16 @@
         });
     }
     function applySettings() {
+        // fotos que o professor trocou pelo app
+        const img = settings.images || {};
+        const heroImg = $('.hero-bg img');
+        if (img.hero && heroImg) heroImg.src = img.hero;
+        ['muay', 'kids', 'fem'].forEach((k) => {
+            const btn = $(`.show-item[data-mod="${k}"]`);
+            if (!img[k] || !btn) return;
+            btn.dataset.img = img[k];
+            if (btn.classList.contains('on')) $('#showImg').src = img[k];
+        });
         applyWa();
         $('#waFloat').hidden = !settings.whatsapp;
         if (settings.whatsapp) {
@@ -428,10 +438,24 @@
             ...i, yt: i.type === 'video' ? (String(i.url || '').match(YT) || [])[1] : null, src: i.type === 'image' ? safeUrl(i.url) : '',
         })).filter((i) => i.yt || i.src);
         if (!real.length) return;
-        items = real;
-        $('#gallery').innerHTML = items.map((it, i) => `<figure class="g-item ${i === 0 ? 'g-big' : ''}">
-            <img src="${esc(it.yt ? `https://i.ytimg.com/vi/${it.yt}/hqdefault.jpg` : it.src)}" alt="${esc(it.title || '')}" loading="lazy">
-            ${it.yt ? '<span class="play" aria-hidden="true"></span>' : ''}${it.title ? `<figcaption>${esc(it.title)}</figcaption>` : ''}</figure>`).join('');
+        // postagens primeiro; completa com as fotos padrão até ter 3
+        items = real.concat(items).slice(0, Math.max(3, real.length));
+        const ago = (iso) => {
+            if (!iso) return '';
+            const min = Math.round((Date.now() - new Date(`${String(iso).replace(' ', 'T')}Z`)) / 60000);
+            if (min < 60) return min < 1 ? 'agora' : `há ${min} min`;
+            if (min < 1440) return `há ${Math.round(min / 60)} h`;
+            return `há ${Math.round(min / 1440)} d`;
+        };
+        $('#gallery').innerHTML = items.map((it, i) => {
+            const fresh = it.created_at && Date.now() - new Date(`${String(it.created_at).replace(' ', 'T')}Z`) < 72 * 3600e3;
+            return `<figure class="g-item ${i === 0 ? 'g-big' : ''}">
+                <img src="${esc(it.yt ? `https://i.ytimg.com/vi/${it.yt}/hqdefault.jpg` : it.src)}" alt="${esc(it.title || '')}" loading="lazy">
+                ${it.yt ? '<span class="play" aria-hidden="true"></span>' : ''}
+                ${fresh ? '<span class="g-new">Novo</span>' : ''}
+                ${it.title ? `<figcaption><b>${esc(it.description || it.title)}</b>${it.author || it.created_at ? `<small>${it.author ? esc(/^kru\b/i.test(it.author) ? String(it.author).split(' ').slice(0, 2).join(' ') : `Kru ${String(it.author).split(' ')[0]}`) : ''}${it.author && it.created_at ? ' · ' : ''}${it.created_at ? ago(it.created_at) : ''}</small>` : ''}</figcaption>` : ''}
+            </figure>`;
+        }).join('');
         bindGallery();
     }).catch(() => {});
 })();

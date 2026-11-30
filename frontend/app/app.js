@@ -54,6 +54,12 @@
         user: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>',
         check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>',
         users: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>',
+        image: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>',
+        camera: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>',
+        eye: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>',
+        eyeOff: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19M1 1l22 22"/></svg>',
+        trash: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/></svg>',
+        edit: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>',
         search: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>',
         qr: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v.01M14 20h.01M17 17h3v3h-3"/></svg>',
         scan: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2M7 12h10"/></svg>',
@@ -225,6 +231,13 @@
                 mine[`${c.id}|${today}`] = 'present';
                 return { ok: true, already: false, session: view(c, today) };
             },
+            'GET /api/staff/gallery': () => [
+                { id: 901, type: 'image', title: 'Sparring de sexta', description: 'Sparring de sexta! Bora que sábado tem mais 🔥', url: '../img/galeria-2.webp', active: 1, created_at: new Date(Date.now() - 3600e3).toISOString().slice(0, 19).replace('T', ' '), posted_by: 2, author: 'Kru Rafa' },
+                { id: 902, type: 'image', title: 'Turma da manhã', description: 'Turma da manhã voando 🦵', url: '../img/galeria-1.webp', active: 1, created_at: new Date(Date.now() - 86400e3).toISOString().slice(0, 19).replace('T', ' '), posted_by: 2, author: 'Kru Rafa' },
+            ],
+            'GET /api/settings': () => ({ images: { hero: '', muay: '', kids: '', fem: '' } }),
+            'GET /api/admin/classes': () => classes.map((c) => ({ ...c, capacity: null, active: 1, professor_id: c.professor_name === 'Kru Rafa' ? 2 : 3 })),
+            'GET /api/staff/professors': () => [{ id: 2, name: 'Kru Rafa' }, { id: 3, name: 'Kru Bia' }],
             'GET /api/prof/students': (b, q) => {
                 const term = (q.get('q') || '').toLowerCase();
                 return students.filter((s) => !term || s.name.toLowerCase().includes(term) || s.phone.includes(term.replace(/\D/g, '') || '§'));
@@ -383,6 +396,7 @@
     const ROUTES_STAFF = [
         { id: 'chamada', label: 'Chamada', icon: 'check', view: viewChamada },
         { id: 'alunos', label: 'Alunos', icon: 'users', view: viewAlunos },
+        { id: 'site', label: 'Site', icon: 'image', view: viewSite },
         { id: 'perfil', label: 'Perfil', icon: 'user', view: viewPerfil },
     ];
 
@@ -852,6 +866,242 @@
         };
         q.addEventListener('input', () => { clearTimeout(t); t = setTimeout(load, 250); });
         load();
+    }
+
+    // =========================================================
+    // PROFESSOR — Site (postar fotos, trocar fotos do site, grade de treinos)
+    // =========================================================
+    const SLOTS = [
+        { id: 'hero', label: 'Capa do site', def: '../img/hero.webp' },
+        { id: 'muay', label: 'Turma Muay Thai', def: '../img/turma-muay.webp' },
+        { id: 'kids', label: 'Turma Kids', def: '../img/turma-kids.webp' },
+        { id: 'fem', label: 'Turma Feminino', def: '../img/turma-fem.webp' },
+    ];
+    const WEEK_FULL = ['Domingo', 'Segunda', 'Terça', 'Quarta', 'Quinta', 'Sexta', 'Sábado'];
+    const ago = (iso) => {
+        if (!iso) return '';
+        const d = new Date(`${iso.replace(' ', 'T')}Z`);
+        const min = Math.round((Date.now() - d) / 60000);
+        if (min < 1) return 'agora';
+        if (min < 60) return `há ${min} min`;
+        if (min < 1440) return `há ${Math.round(min / 60)} h`;
+        return `há ${Math.round(min / 1440)} d`;
+    };
+
+    /** Diminui a foto do celular (que chega a 10 MB) antes de enviar: máx. 1600 px, JPEG. */
+    async function shrinkPhoto(file, max = 1600) {
+        try {
+            const bmp = await createImageBitmap(file);
+            const s = Math.min(1, max / Math.max(bmp.width, bmp.height));
+            const c = document.createElement('canvas');
+            c.width = Math.round(bmp.width * s);
+            c.height = Math.round(bmp.height * s);
+            c.getContext('2d').drawImage(bmp, 0, 0, c.width, c.height);
+            const blob = await new Promise((r) => c.toBlob(r, 'image/jpeg', 0.86));
+            return blob ? new File([blob], 'foto.jpg', { type: 'image/jpeg' }) : file;
+        } catch { return file; }
+    }
+    const pickPhoto = () => new Promise((resolve) => {
+        const input = document.createElement('input');
+        input.type = 'file';
+        input.accept = 'image/*';
+        input.onchange = () => resolve(input.files[0] || null);
+        input.click();
+    });
+
+    async function viewSite(view) {
+        view.innerHTML = `<h1 class="page-title">Seu site <span class="accent">ao vivo</span></h1><div class="skeleton" style="height:150px"></div><div class="skeleton"></div>`;
+        let posts = [];
+        let images = {};
+        let classes = [];
+        let profs = [];
+        try {
+            const [g, s, c, p] = await Promise.all([
+                api('/api/staff/gallery'), api('/api/settings'), api('/api/admin/classes'), api('/api/staff/professors').catch(() => []),
+            ]);
+            posts = g; images = s.images || {}; classes = c; profs = p;
+        } catch (e) {
+            view.innerHTML = `<div class="empty"><b>Ops</b>${esc(e.message)}</div>`;
+            return;
+        }
+
+        const draw = () => {
+            const byDay = {};
+            for (const c of classes) (byDay[c.weekday] ||= []).push(c);
+            view.innerHTML = `
+                <h1 class="page-title">Seu site <span class="accent">ao vivo</span></h1>
+                <p class="page-sub">Tudo o que você muda aqui aparece no site na hora.</p>
+
+                <button class="post-cta" data-post>
+                    <span class="post-cam">${ICON.camera}</span>
+                    <span><b>Postar foto no site</b><small>Tire uma foto do treino ou escolha da galeria</small></span>
+                </button>
+
+                <div class="section-label">Postagens</div>
+                ${posts.length ? `<div class="post-grid">${posts.map((p) => `
+                    <figure class="post ${p.active ? '' : 'off'}">
+                        <img src="${esc(p.url)}" alt="" loading="lazy">
+                        <figcaption>
+                            <span>${esc(p.description || p.title)}</span>
+                            <small>${p.author ? esc(p.author) + ' · ' : ''}${ago(p.created_at)}${p.active ? '' : ' · oculta'}</small>
+                        </figcaption>
+                        ${p.type === 'image' && (p.posted_by === session.user.id || session.user.role === 'admin') ? `
+                        <div class="post-actions">
+                            <button class="icon-btn" data-toggle="${p.id}" aria-label="${p.active ? 'Ocultar do site' : 'Mostrar no site'}">${p.active ? ICON.eye : ICON.eyeOff}</button>
+                            <button class="icon-btn danger" data-del="${p.id}" aria-label="Apagar">${ICON.trash}</button>
+                        </div>` : ''}
+                    </figure>`).join('')}</div>`
+                    : '<div class="empty"><b>Nenhuma foto ainda</b>Poste a primeira foto do treino de hoje.</div>'}
+
+                <div class="section-label">Fotos do site</div>
+                <div class="slot-grid">${SLOTS.map((sl) => `
+                    <div class="slot">
+                        <div class="slot-img"><img src="${esc(images[sl.id] || sl.def)}" alt="" loading="lazy">${images[sl.id] ? '<span class="badge ok">Sua foto</span>' : '<span class="badge">Padrão</span>'}</div>
+                        <b>${sl.label}</b>
+                        <div class="slot-actions">
+                            <button class="btn btn-ghost btn-sm" data-slot="${sl.id}">Trocar</button>
+                            ${images[sl.id] ? `<button class="btn btn-ghost btn-sm" data-reset="${sl.id}" aria-label="Voltar para a foto padrão">↺</button>` : ''}
+                        </div>
+                    </div>`).join('')}</div>
+
+                <div class="section-label">Grade de treinos</div>
+                ${[1, 2, 3, 4, 5, 6, 0].filter((d) => byDay[d]).map((d) => `
+                    <div class="grade-day"><span>${WEEK_FULL[d]}</span>
+                        ${byDay[d].sort((a, b) => a.start_time.localeCompare(b.start_time)).map((c) => `
+                        <button class="grade-row mod-${c.modality} ${c.active ? '' : 'off'}" data-class="${c.id}">
+                            <time>${esc(c.start_time)}<small>${esc(c.end_time)}</small></time>
+                            <span><b>${esc(MOD[c.modality] || c.modality)}</b><small>${c.professor_name ? esc(c.professor_name) : 'Sem professor'}${c.capacity ? ` · ${c.capacity} vagas` : ''}${c.active ? '' : ' · pausada'}</small></span>
+                            ${ICON.edit}
+                        </button>`).join('')}
+                    </div>`).join('') || '<div class="empty"><b>Grade vazia</b>Cadastre a primeira aula.</div>'}
+                <button class="btn btn-primary btn-block" data-new-class style="margin-top:0.8rem">+ Nova aula</button>
+                <div class="links" style="margin-top:1.4rem"><a href="../" target="_blank" rel="noopener">Ver o site <span>↗</span></a></div>`;
+
+            $('[data-post]', view).addEventListener('click', newPost);
+            $('[data-toggle]', view).forEach((b) => b.addEventListener('click', () => withBtn(b, async () => {
+                const p = posts.find((x) => x.id === Number(b.dataset.toggle));
+                const r = await api(`/api/posts/${p.id}`, { method: 'PUT', body: { active: p.active ? 0 : 1 } });
+                p.active = r.active;
+                toast(p.active ? 'Foto de volta no site' : 'Foto escondida do site');
+                draw();
+            })));
+            $('[data-del]', view).forEach((b) => b.addEventListener('click', () => {
+                if (!confirm('Apagar essa foto do site?')) return;
+                withBtn(b, async () => {
+                    await api(`/api/posts/${b.dataset.del}`, { method: 'DELETE' });
+                    posts = posts.filter((x) => x.id !== Number(b.dataset.del));
+                    toast('Foto apagada');
+                    draw();
+                });
+            }));
+            $('[data-slot]', view).forEach((b) => b.addEventListener('click', async () => {
+                const file = await pickPhoto();
+                if (!file) return;
+                withBtn(b, async () => {
+                    b.textContent = 'Enviando...';
+                    const form = new FormData();
+                    form.append('image', await shrinkPhoto(file, 2000));
+                    images = await api(`/api/site/images/${b.dataset.slot}`, { method: 'POST', form });
+                    toast('Foto do site trocada ✓');
+                    draw();
+                });
+            }));
+            $('[data-reset]', view).forEach((b) => b.addEventListener('click', () => {
+                if (!confirm('Voltar para a foto padrão?')) return;
+                withBtn(b, async () => {
+                    images = await api(`/api/site/images/${b.dataset.reset}`, { method: 'DELETE' });
+                    draw();
+                });
+            }));
+            $('[data-class]', view).forEach((b) => b.addEventListener('click', () => editClass(classes.find((c) => c.id === Number(b.dataset.class)))));
+            $('[data-new-class]', view).addEventListener('click', () => editClass(null));
+        };
+
+        async function newPost() {
+            const file = await pickPhoto();
+            if (!file) return;
+            const photo = await shrinkPhoto(file);
+            const preview = URL.createObjectURL(photo);
+            openSheet(`<h3>Nova postagem</h3>
+                <img class="post-preview" src="${preview}" alt="">
+                <div class="field"><label for="cap">Legenda</label>
+                    <textarea class="input" id="cap" maxlength="300" placeholder="Ex: Sparring de sexta! Bora que sábado tem mais 🔥"></textarea></div>
+                <button class="btn btn-primary btn-block" id="pub">Publicar no site</button>`, (sheet) => {
+                $('#cap', sheet).focus();
+                $('#pub', sheet).addEventListener('click', (e) => withBtn(e.currentTarget, async () => {
+                    e.currentTarget.textContent = 'Publicando...';
+                    const form = new FormData();
+                    form.append('image', photo);
+                    form.append('caption', $('#cap', sheet).value);
+                    const item = await api('/api/posts', { method: 'POST', form });
+                    posts.unshift({ ...item, author: session.user.name, created_at: item.created_at });
+                    URL.revokeObjectURL(preview);
+                    closeSheet();
+                    confetti($('[data-post]', view) || document.body);
+                    toast('Publicado! Já está no site 🔥');
+                    draw();
+                }));
+            });
+        }
+
+        function editClass(c) {
+            const isNew = !c;
+            c = c || { modality: 'muay', weekday: 1, start_time: '19:00', end_time: '20:30', professor_id: session.user.role === 'professor' ? session.user.id : null, capacity: null, active: 1 };
+            openSheet(`<h3>${isNew ? 'Nova aula' : 'Editar aula'}</h3>
+                <form id="classForm">
+                    <div class="field"><span class="label">Turma</span>
+                        <div class="chips" id="cMod">${Object.entries(MOD).map(([k, v]) => `<button type="button" class="chip ${c.modality === k ? 'on' : ''}" data-v="${k}"><span class="dot" style="background:var(--c-${k})"></span>${v}</button>`).join('')}</div></div>
+                    <div class="field"><span class="label">Dia</span>
+                        <div class="chips" id="cDay">${[1, 2, 3, 4, 5, 6, 0].map((d) => `<button type="button" class="chip ${c.weekday === d ? 'on' : ''}" data-v="${d}">${WEEK[d]}</button>`).join('')}</div></div>
+                    <div class="row2">
+                        <div class="field"><label for="cs">Início</label><input class="input" id="cs" type="time" value="${esc(c.start_time)}" required></div>
+                        <div class="field"><label for="ce">Fim</label><input class="input" id="ce" type="time" value="${esc(c.end_time)}" required></div>
+                    </div>
+                    <div class="field"><label for="cp">Professor</label>
+                        <select class="input" id="cp"><option value="">Sem professor</option>${profs.map((p) => `<option value="${p.id}" ${p.id === c.professor_id ? 'selected' : ''}>${esc(p.name)}</option>`).join('')}</select></div>
+                    <div class="row2">
+                        <div class="field"><label for="cv">Vagas</label><input class="input" id="cv" type="number" min="1" placeholder="Sem limite" value="${c.capacity || ''}"></div>
+                        <div class="field"><span class="label">Situação</span><label class="check" style="margin-top:0.7rem"><input type="checkbox" id="ca" ${c.active ? 'checked' : ''}> Aula ativa</label></div>
+                    </div>
+                    <button class="btn btn-primary btn-block" type="submit">${isNew ? 'Criar aula' : 'Salvar'}</button>
+                    ${isNew ? '' : '<button class="btn btn-danger btn-block" type="button" id="cDel" style="margin-top:0.5rem">Apagar aula</button>'}
+                </form>`, (sheet) => {
+                const single = (id) => $(`#${id} .chip`, sheet).forEach((b) => b.addEventListener('click', () => {
+                    $(`#${id} .chip`, sheet).forEach((x) => x.classList.toggle('on', x === b));
+                }));
+                single('cMod');
+                single('cDay');
+                $('#classForm', sheet).addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    withBtn(e.target.querySelector('[type=submit]'), async () => {
+                        const body = {
+                            modality: $('#cMod .chip.on', sheet).dataset.v,
+                            weekday: Number($('#cDay .chip.on', sheet).dataset.v),
+                            start_time: $('#cs', sheet).value, end_time: $('#ce', sheet).value,
+                            professor_id: $('#cp', sheet).value || null, capacity: $('#cv', sheet).value || null,
+                            active: $('#ca', sheet).checked ? 1 : 0,
+                        };
+                        const saved = await api(isNew ? '/api/admin/classes' : `/api/admin/classes/${c.id}`, { method: isNew ? 'POST' : 'PUT', body });
+                        classes = isNew ? [...classes, saved] : classes.map((x) => (x.id === saved.id ? saved : x));
+                        closeSheet();
+                        toast(isNew ? 'Aula criada. Já está na agenda do site ✓' : 'Aula atualizada ✓');
+                        draw();
+                    });
+                });
+                $('#cDel', sheet)?.addEventListener('click', (e) => {
+                    if (!confirm('Apagar essa aula? As presenças dela também somem.')) return;
+                    withBtn(e.currentTarget, async () => {
+                        await api(`/api/admin/classes/${c.id}`, { method: 'DELETE' });
+                        classes = classes.filter((x) => x.id !== c.id);
+                        closeSheet();
+                        toast('Aula apagada');
+                        draw();
+                    });
+                });
+            });
+        }
+
+        draw();
     }
 
     // =========================================================
