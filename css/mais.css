@@ -351,7 +351,7 @@ h2 em { font-size: 0.82em; margin-top: 0.12em; }
 
 /* equipe */
 .team { background: var(--bg-2); border-block: 1px solid var(--line); }
-.team-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.6rem; }
+.team-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 290px)); justify-content: center; gap: 1.6rem; }
 .coach { position: relative; overflow: hidden; border-radius: 2px; background: var(--surface); }
 .coach-photo { aspect-ratio: 4 / 5; background: radial-gradient(circle, var(--blood), #000); display: grid; place-items: center; }
 .coach-photo img { width: 100%; height: 100%; object-fit: cover; }
@@ -372,6 +372,9 @@ h2 em { font-size: 0.82em; margin-top: 0.12em; }
 .g-item::after { content: ''; position: absolute; inset: 0; border: 1px solid transparent; transition: border-color 0.3s; pointer-events: none; }
 .g-item:hover::after { border-color: var(--gold); }
 .g-item figcaption { position: absolute; inset: auto 0 0 0; padding: 2rem 1rem 0.8rem; font-weight: 700; font-size: 0.9rem; background: linear-gradient(transparent, rgba(0, 0, 0, 0.8)); }
+.g-new { position: absolute; top: 12px; left: 12px; z-index: 1; padding: 0.25rem 0.6rem; background: var(--flame); color: #fff; font-family: var(--serif); font-weight: 800; font-size: 0.62rem; letter-spacing: 0.22em; text-transform: uppercase; border-radius: 2px; box-shadow: 0 0 20px rgba(216, 40, 42, 0.6); }
+.g-item figcaption b { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-weight: 700; }
+.g-item figcaption small { display: block; margin-top: 0.15rem; font-family: var(--serif); font-weight: 700; font-size: 0.62rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold-hi); }
 .g-item .play { position: absolute; inset: 0; display: grid; place-items: center; }
 .g-item .play::before { content: '▶'; width: 60px; height: 60px; border-radius: 50%; display: grid; place-items: center; background: rgba(179, 25, 28, 0.9); font-size: 1.2rem; }
 
